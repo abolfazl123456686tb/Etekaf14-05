@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>هیئت اعتکاف — پلتفرم جامع گیمینگ اعتکاف</title>
+  <meta name="theme-color" content="#050b0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="هیئت اعتکاف" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --accent: #f59e0b;
+      --neon: #10b981;
+      --bg-deep: #050b0a;
+    }
+    html, body {
+      font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #050b0a;
+      color: #f5efe0;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gaming-bg {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(245, 158, 11, 0.14), transparent),
+        radial-gradient(ellipse 65% 45% at 95% 105%, rgba(16, 185, 129, 0.12), transparent),
+        radial-gradient(ellipse 50% 35% at 5% 65%, rgba(56, 189, 248, 0.08), transparent),
+        #050b0a;
+    }
+    .admin-bg {
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(244, 63, 94, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(245, 158, 11, 0.1), transparent),
+        #09070c;
+    }
+    .coach-bg {
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(16, 185, 129, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 10% 100%, rgba(14, 165, 233, 0.12), transparent),
+        #050e0c;
+    }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+    }
+    .card-3d {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -12px rgba(0,0,0,0.75), 0 0 18px -6px rgba(245,158,11,0.28);
+    }
+    .neon-ring {
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55), 0 0 24px rgba(16, 185, 129, 0.3);
+    }
+    @keyframes logoZoom {
+      0% { transform: scale(0.3) rotate(-8deg); opacity: 0; filter: blur(8px); }
+      55% { transform: scale(1.1) rotate(2deg); opacity: 1; filter: blur(0); }
+      78% { transform: scale(0.97) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .motion-zoom { animation: logoZoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes logoFade {
+      0% { opacity: 0; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .motion-fade { animation: logoFade 1.1s ease-out both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.32s ease both; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 24px 6px rgba(245, 158, 11, 0.38); }
+    }
+    .pulse-glow, .motion-pulse { animation: pulseGlow 2s ease-in-out infinite; }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .floaty, .motion-float { animation: floaty 2.8s ease-in-out infinite; }
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.35); border-radius: 99px; }
+    .thin-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
+    .stage-3d { perspective: 900px; }
+    .char-3d-wrap {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <div id="app" class="min-h-screen w-full"></div>
+  <div id="toast-container" class="fixed bottom-24 left-1/2 z-[120] flex w-full max-w-sm -translate-x-1/2 flex-col items-center gap-2 px-4 pointer-events-none"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "heyat_itikaf_db_v3";
+  const SESSION_KEY = "heyat_itikaf_uid_v3";
+  const ADMIN_SECRET = "MODIR-1404";
+  const INITIAL_COACH_SECRET = "MORABI-1404";
+
+  const GRADES = [
+    "ابتدایی — پایه ۱", "ابتدایی — پایه ۲", "ابتدایی — پایه ۳",
+    "ابتدایی — پایه ۴", "ابتدایی — پایه ۵", "ابتدایی — پایه ۶",
+    "متوسطه اول — پایه ۷", "متوسطه اول — پایه ۸", "متوسطه اول — پایه ۹",
+    "متوسطه دوم — پایه ۱۰", "متوسطه دوم — پایه ۱۱", "متوسطه دوم — پایه ۱۲"
+  ];
+
+  const SKINS = [
+    { id: "s1", name: "روشن", free: true },
+    { id: "s2", name: "گندمی", free: true },
+    { id: "s3", name: "سبزه", free: true },
+    { id: "s4", name: "تیره", free: true }
+  ];
+  const HAIRS = [
+    { id: "h1", name: "کوتاه", free: true },
+    { id: "h2", name: "فرفری", free: true },
+    { id: "h3", name: "بلند", free: true }
+  ];
+  const HAIR_COLORS = [
+    { id: "c1", name: "مشکی", free: true },
+    { id: "c2", name: "قهوه‌ای", free: true },
+    { id: "c3", name: "ذغالی", free: true },
+    { id: "c-gold", name: "طلایی", free: false },
+    { id: "c-silver", name: "نقره‌ای", free: false },
+    { id: "c-red", name: "قرمز", free: false }
+  ];
+  const OUTFITS = [
+    { id: "o1", name: "فیروزه‌ای", free: true },
+    { id: "o2", name: "سرمه‌ای", free: true },
+    { id: "o3", name: "طوسی", free: true },
+    { id: "o-gold", name: "طلایی سلطنتی", free: false },
+    { id: "o-emerald", name: "زمردی", free: false },
+    { id: "o-ruby", name: "یاقوتی", free: false }
+  ];
+  const FRAMES = [
+    { id: "f1", name: "ساده", free: true },
+    { id: "f2", name: "زمردی", free: true },
+    { id: "f-gold", name: "طلایی سلطنتی", free: false },
+    { id: "f-diamond", name: "الماس", free: false },
+    { id: "f-ruby", name: "یاقوتی", free: false }
+  ];
+  const BANNERS = [
+    { id: "b1", name: "شب", free: true },
+    { id: "b2", name: "سحر", free: true },
+    { id: "b-galaxy", name: "کهکشان", free: false },
+    { id: "b-sunset", name: "غروب", free: false },
+    { id: "b-ocean", name: "اقیانوس", free: false },
+    { id: "b-forest", name: "جنگل", free: false }
+  ];
+  const AVATAR_BADGES = [
+    { id: "bd-star", name: "ستاره", free: false },
+    { id: "bd-moon", name: "ماه", free: false },
+    { id: "bd-sun", name: "خورشید", free: false }
+  ];
+  const DEFAULT_AVATAR = { skin: "s1", hair: "h1", hairColor: "c1", outfit: "o1", frame: "f1", banner: "b1", badge: "" };
+  const GROUP_AVATARS = ["🕌", "⭐", "🌙", "🔥", "💎", "🌿", "⚔️", "🏆", "🎯", "🌊"];
+  const SPY_WORD_PAIRS = [
+    ["کتاب", "دفتر"], ["نان", "برنج"], ["مسجد", "مدرسه"], ["ماشین", "اتوبوس"],
+    ["سیب", "پرتقال"], ["ماه", "خورشید"], ["دریا", "رودخانه"], ["کوه", "تپه"],
+    ["قلم", "مداد"], ["شیر", "بز"], ["گل", "درخت"], ["مدرسه", "دانشگاه"]
+  ];
+
+  const DEFAULT_WORSHIP = {
+    mafateh: [
+      { title: "تعقیبات نماز", text: "پس از نماز، سه مرتبه «الله اکبر» و سه مرتبه «سبحان الله» و سه مرتبه «الحمد لله» بگویید و سپس تسبیحات حضرت زهرا (س) را بخوانید: ۳۴ مرتبه «الله اکبر»، ۳۳ مرتبه «الحمد لله»، ۳۳ مرتبه «سبحان الله»." },
+      { title: "دعای فرج", text: "اللَّهُمَّ کُنْ لِوَلِیِّکَ الْحُجَّةِ بْنِ الْحَسَنِ صَلَوَاتُکَ عَلَیْهِ وَ عَلَی آبَائِهِ فِی هَذِهِ السَّاعَةِ وَ فِی کُلِّ سَاعَةٍ وَلِیّاً وَ حَافِظاً وَ قَائِداً وَ نَاصِراً وَ دَلِیلاً وَ عَیْناً حَتَّی تُسْکِنَهُ أَرْضَکَ طَوْعاً وَ تُمَتِّعَهُ فِیهَا طَوِیلاً" },
+      { title: "زیارت عاشورا (بخشی)", text: "السَّلَامُ عَلَیْکَ یَا أَبَا عَبْدِ اللَّهِ، السَّلَامُ عَلَیْکَ وَ رَحْمَةُ اللَّهِ وَ بَرَکَاتُهُ... اللَّهُمَّ اجْعَلْ مَحْیَایَ مَحْیَا مُحَمَّدٍ وَ آلِ مُحَمَّدٍ وَ مَمَاتِی مَمَاتَ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ" }
+    ],
+    quran: [
+      { title: "سوره فاتحه", text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (۱) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (۲) الرَّحْمَٰنِ الرَّحِيمِ (۳) مَالِكِ يَوْمِ الدِّينِ (۴) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (۵) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (۶) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (۷)" },
+      { title: "سوره اخلاص", text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ (۱) اللَّهُ الصَّمَدُ (۲) لَمْ يَلِدْ وَلَمْ يُولَدْ (۳) وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ (۴)" },
+      { title: "سوره قدر", text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ (۱) وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ (۲) لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ (۳) تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ (۴) سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ (۵)" }
+    ],
+    duas: [
+      { title: "دعای عهد", text: "اللَّهُمَّ إِنِّی أُجَدِّدُ لَهُ فِی صَبِیحَتِی هَذِهِ وَ مَا عِشْتُ مِنْ أَیَّامِی عَهْداً وَ عَقْداً وَ بَیْعَةً لَهُ فِی عُنُقِی أَبْغِی بِذَلِکَ مِنْهُ رِضَاهُ..." },
+      { title: "دعای توسل", text: "اللَّهُمَّ إِنِّی أَسْأَلُکَ وَ أَتَوَسَّلُ إِلَیْکَ بِنَبِیِّکَ نَبِیِّ الرَّحْمَةِ مُحَمَّدٍ صَلَوَاتُکَ عَلَیْهِ وَ آلِهِ یَا أَبَا الْقَاسِمِ یَا رَسُولَ اللَّهِ..." }
+    ],
+    ahkam: [
+      { title: "احکام اعتکاف", text: "اعتکاف یعنی ماندن در مسجد جامع به قصد قربت و عبادت حداقل به مدت سه روز کامل (از اذان صبح روز اول تا مغرب روز سوم) همراه با روزه." },
+      { title: "شرایط نماز", text: "نماز باید با وضو خوانده شود، رو به قبله باشد، بدن و لباس پاک باشد و مکان نماز غصبی نباشد." }
+    ]
+  };
+
+  function createCleanDb() {
+    return {
+      nextId: 200,
+      periodName: "دوره اول اعتکاف",
+      users: [
+        {
+          id: 1, username: "admin", firstName: "مدیر", lastName: "اصلی", role: "admin",
+          grade: "مدیریت", school: "هیئت اعتکاف", phone: "", accessCode: ADMIN_SECRET,
+          personalCode: "ADMIN", points: 0, tokens: 0, totalSalawat: 0,
+          isBanned: false, avatarConfig: { ...DEFAULT_AVATAR, frame: "f-gold", outfit: "o-gold" },
+          ownedItems: [], badgeIds: []
+        },
+        {
+          id: 2, username: "coach1", firstName: "مربی", lastName: "یک", role: "coach",
+          grade: "مربی", school: "هیئت اعتکاف", phone: "", accessCode: INITIAL_COACH_SECRET,
+          personalCode: "COACH1", points: 0, tokens: 0, totalSalawat: 0,
+          isBanned: false, avatarConfig: { ...DEFAULT_AVATAR, frame: "f2", outfit: "o2" },
+          ownedItems: [], badgeIds: []
+        }
+      ],
+      studentCodes: [], // { id, code, label, usedByUserId, createdAt }
+      groups: [], // { id, name, avatar, coachId, memberIds: [], points: 0 } -> INDEPENDENT group points!
+      badges: [
+        { id: 1, name: "نشان صلوات", description: "با ارسال ۱۰۰۰ صلوات به دست می‌آید", rarity: "طلایی", color: "#d4af37" },
+        { id: 2, name: "نشان عبادت", description: "برای عبادت‌کنندگان پرتلاش اعتکاف", rarity: "نقره‌ای", color: "#34d399" },
+        { id: 3, name: "نشان کوشش", description: "برای تلاش و پشتکار در مأموریت‌ها", rarity: "برنزی", color: "#f97316" },
+        { id: 4, name: "نشان دانش", description: "برای برندگان مسابقه احکام", rarity: "کمیاب", color: "#60a5fa" },
+        { id: 5, name: "نشان قهرمانی", description: "برای قهرمانان بازی‌ها", rarity: "افسانه‌ای", color: "#facc15" }
+      ],
+      missions: [
+        { id: 1, title: "عضویت در کانال مجموعه", description: "در کانال اطلاع‌رسانی مجموعه عضو شوید و خوداظهاری تکمیل را بزنید (فقط یک‌بار).", rewardPoints: 500, rewardTokens: 100, missionType: "one_time", target: 1, badgeId: null, active: true },
+        { id: 2, title: "۱۰۰ صلوات", description: "۱۰۰ مرتبه صلوات بفرستید.", rewardPoints: 0, rewardTokens: 50, missionType: "progress", target: 100, badgeId: null, active: true },
+        { id: 3, title: "۱۰۰۰ صلوات — نشان صلوات", description: "۱۰۰۰ مرتبه صلوات بفرستید و نشان طلایی صلوات بگیرید.", rewardPoints: 100, rewardTokens: 200, missionType: "progress", target: 1000, badgeId: 1, active: true },
+        { id: 4, title: "نماز جماعت در مسجد", description: "حضور در نماز جماعت مسجد (روزانه).", rewardPoints: 40, rewardTokens: 10, missionType: "daily", target: 1, badgeId: null, active: true }
+      ],
+      missionProgress: {},
+      shopItems: [
+        { id: 1, name: "مو طلایی", category: "hair", price: 40, configKey: "c-gold", active: true },
+        { id: 2, name: "مو نقره‌ای", category: "hair", price: 40, configKey: "c-silver", active: true },
+        { id: 3, name: "مو قرمز", category: "hair", price: 30, configKey: "c-red", active: true },
+        { id: 4, name: "لباس طلایی سلطنتی", category: "outfit", price: 80, configKey: "o-gold", active: true },
+        { id: 5, name: "لباس زمردی", category: "outfit", price: 60, configKey: "o-emerald", active: true },
+        { id: 6, name: "لباس یاقوتی", category: "outfit", price: 60, configKey: "o-ruby", active: true },
+        { id: 7, name: "قاب طلایی سلطنتی", category: "frame", price: 120, configKey: "f-gold", active: true },
+        { id: 8, name: "قاب الماس", category: "frame", price: 200, configKey: "f-diamond", active: true },
+        { id: 9, name: "قاب یاقوتی", category: "frame", price: 90, configKey: "f-ruby", active: true },
+        { id: 10, name: "بنر کهکشان", category: "banner", price: 100, configKey: "b-galaxy", active: true },
+        { id: 11, name: "بنر غروب", category: "banner", price: 70, configKey: "b-sunset", active: true },
+        { id: 12, name: "بنر اقیانوس", category: "banner", price: 70, configKey: "b-ocean", active: true },
+        { id: 13, name: "بنر جنگل", category: "banner", price: 70, configKey: "b-forest", active: true },
+        { id: 14, name: "نشان ستاره", category: "badge", price: 150, configKey: "bd-star", active: true },
+        { id: 15, name: "نشان ماه", category: "badge", price: 150, configKey: "bd-moon", active: true },
+        { id: 16, name: "نشان خورشید", category: "badge", price: 150, configKey: "bd-sun", active: true }
+      ],
+      quizQuestions: [
+        { id: 1, question: "نماز صبح چند رکعت است؟", options: ["۲ رکعت", "۳ رکعت", "۴ رکعت", "۱ رکعت"], answerIndex: 0 },
+        { id: 2, question: "اولین سوره قرآن کریم کدام است؟", options: ["سوره یس", "سوره فاتحه", "سوره بقره", "سوره اخلاص"], answerIndex: 1 },
+        { id: 3, question: "روزه ماه رمضان بر چه کسی واجب است؟", options: ["بر همه مسلمانان بالغ و عاقل", "فقط بر بزرگسالان", "فقط بر مردان", "بر هیچ‌کس"], answerIndex: 0 },
+        { id: 4, question: "قبله مسلمانان به سمت کدام شهر است؟", options: ["مدینه", "مکه مکرمه", "بیت‌المقدس", "نجف"], answerIndex: 1 },
+        { id: 5, question: "وضو برای چه کارهایی لازم است؟", options: ["برای نماز و عبادت", "فقط برای خوردن غذا", "برای خوابیدن", "هیچ‌کدام"], answerIndex: 0 },
+        { id: 6, question: "پیامبر اسلام (ص) در چه شهری به دنیا آمد؟", options: ["مدینه", "طائف", "مکه مکرمه", "خیبر"], answerIndex: 2 },
+        { id: 7, question: "کتاب آسمانی مسلمانان چیست؟", options: ["انجیل", "تورات", "قرآن کریم", "زبور"], answerIndex: 2 },
+        { id: 8, question: "نماز مغرب چند رکعت است؟", options: ["۲ رکعت", "۳ رکعت", "۴ رکعت", "۵ رکعت"], answerIndex: 1 },
+        { id: 9, question: "حج در کدام ماه قمری انجام می‌شود؟", options: ["رمضان", "شوال", "ذی‌الحجه", "محرم"], answerIndex: 2 },
+        { id: 10, question: "اولین امام شیعیان حضرت علی (ع) در کجا متولد شد؟", options: ["مدینه", "کعبه در مکه", "کوفه", "بدر"], answerIndex: 1 }
+      ],
+      worship: JSON.parse(JSON.stringify(DEFAULT_WORSHIP)),
+      announcements: [],
+      events: [], // برنامه اعتکاف: { id, title, description, datetime, image, video }
+      notifications: [],
+      surveys: [],
+      quantumCodes: [], // { id, code (5-char), text, mode: permanent|one_time|limited, maxUses, uses, expiresAt, active }
+      messages: [], // { id, type: group|dm, groupId, fromId, toId, text, createdAt }
+      paymentItems: [], // { id, title, amount, description, active }
+      payments: [], // { id, itemId, itemTitle, userId, method: online|card, amount, trackingCode, receiptImage, status: pending|approved|rejected, rejectReason, createdAt }
+      auditLog: [], // immutable ledger: { id, targetType: user|group|system, targetName, field, oldVal, newVal, actorName, reason, createdAt }
+      settings: {
+        logo_text: "هیئت اعتکاف",
+        logo_image: "",
+        router_logo_enabled: true,
+        splash_enabled: true,
+        splash_animation: "zoom",
+        splash_duration: 1800,
+        splash_subtitle: "عبادت • بازی • مأموریت • رتبه‌بندی",
+        splash_image: "",
+        points_per_level: 100,
+        messaging_enabled: true,
+        bank_card_number: "",
+        bank_card_holder: "",
+        bank_name: "",
+        online_gateway_enabled: true,
+        about_text: "",
+        about_image: "",
+        about_video: "",
+        about_staff: "",
+        about_contact: "",
+        channel_link: ""
+      }
+    };
+  }
+
+  function loadDb() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const clean = createCleanDb();
+        parsed.settings = Object.assign({}, clean.settings, parsed.settings || {});
+        ["studentCodes","groups","events","paymentItems","payments","auditLog","messages","quantumCodes","surveys","announcements","notifications"].forEach((k) => {
+          if (!Array.isArray(parsed[k])) parsed[k] = [];
+        });
+        if (!parsed.worship) parsed.worship = clean.worship;
+        return parsed;
+      }
+    } catch (e) {}
+    return createCleanDb();
+  }
+
+  function saveDb() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      toast("حجم حافظه مرورگر پر شده است — از تصاویر سبک‌تر استفاده کنید");
+    }
+  }
+
+  function loadSessionUid() {
+    try {
+      const v = localStorage.getItem(SESSION_KEY);
+      return v ? Number(v) : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSessionUid(uid) {
+    try {
+      if (uid === null) localStorage.removeItem(SESSION_KEY);
+      else localStorage.setItem(SESSION_KEY, String(uid));
+    } catch (e) {}
+  }
+
+  let db = loadDb();
+  let splashTimerId = null;
+  let swTimerId = null;
+
+  const state = {
+    splashDone: !db.settings.splash_enabled,
+    splashPreviewing: false,
+    userId: loadSessionUid(),
+    // Student routes: home, worship, games, missions, leaderboard, shop, quantum, profile, profile_other, notifications, search, settings, about, events, payments, chat, stopwatch, badges
+    // Coach routes: dashboard, group_points, chat, announcements
+    // Admin routes: dashboard, codes, users, groups, finance, content, about_cms, quantum, branding, backup
+    route: "home",
+    profileViewId: null,
+    drawerOpen: false,
+    // Auth modals
+    staffModalRole: null,
+    staffCodeInput: "",
+    staffErr: "",
+    // Student Onboarding (Admin-issued code)
+    obStep: 0,
+    obCode: "",
+    obPhone: "",
+    obFirst: "",
+    obLast: "",
+    obGrade: GRADES[6],
+    obSchool: "",
+    obUser: "",
+    obAvatar: { ...DEFAULT_AVATAR },
+    obErr: "",
+    // Student UI
+    charAngle: 0,
+    worshipTab: "mafateh",
+    worshipOpenIdx: null,
+    sessionSalawat: 0,
+    swRunning: false,
+    swMs: 0,
+    gameMode: "menu",
+    quizQs: [],
+    quizIdx: 0,
+    quizSelected: null,
+    quizCorrect: 0,
+    quizDone: false,
+    quizTimeLeft: 15,
+    quizTimerId: null,
+    spyPhase: "setup",
+    spyNames: ["", "", ""],
+    spyRoles: [],
+    spyRevealIdx: 0,
+    spyCardShown: false,
+    spyVotedIdx: null,
+    spyCaught: false,
+    lbTab: "individual",
+    shopCat: "all",
+    qDecodeIn: "",
+    qDecodedText: "",
+    profileEditing: false,
+    searchQ: "",
+    searchSubmitted: false,
+    // Payments (student)
+    payModalItemId: null,
+    payMethod: "online", // online | card
+    payTracking: "",
+    payReceiptImg: "",
+    // Chat
+    chatPeerId: null, // null = group chat, number = DM peer id
+    chatInput: "",
+    // Coach UI
+    coachTab: "members",
+    coachGroupName: "",
+    coachGroupAvatar: "🕌",
+    coachMemberCodes: {},
+    coachPtsInputs: {},
+    coachTokInputs: {},
+    coachGroupPtsDelta: {},
+    coachReason: {},
+    // Admin UI
+    adminTab: "dashboard",
+    adminSearch: "",
+    adminCodeLabel: "",
+    adminCodeBatch: "5",
+    newCoachName: "",
+    newCoachPhone: "",
+    newCoachCode: "",
+    adjPointsInput: {},
+    adjTokensInput: {},
+    adjReasonInput: {},
+    grpNewName: "",
+    grpNewAvatar: "🕌",
+    grpNewCoachId: "2",
+    grpPtsInput: {},
+    grpReasonInput: {},
+    payNewTitle: "",
+    payNewAmount: "",
+    payNewDesc: "",
+    rejectReasonInput: {},
+    annTitle: "",
+    annBody: "",
+    evTitle: "",
+    evDesc: "",
+    evDate: "",
+    surveyTitle: "",
+    surveyQs: [{ q: "", options: "" }],
+    missionForm: { title: "", description: "", rewardPoints: "", rewardTokens: "", missionType: "one_time", target: "1" },
+    itemForm: { name: "", category: "hair", price: "", configKey: "" },
+    qNewText: "",
+    qNewMode: "permanent",
+    qNewMax: "10",
+    qCreatedCode: "",
+    surveyAnswers: [],
+    confirmModal: null
+  };
+
+  function getUser() {
+    if (!state.userId) return null;
+    return db.users.find((u) => u.id === state.userId) || null;
+  }
+
+  function getLevel(points) {
+    const step = Math.max(10, Number(db.settings.points_per_level || 100));
+    return Math.floor(Math.max(0, points || 0) / step) + 1;
+  }
+
+  function logAudit(targetType, targetName, field, oldVal, newVal, actorName, reason) {
+    db.auditLog.unshift({
+      id: ++db.nextId,
+      targetType,
+      targetName,
+      field,
+      oldVal,
+      newVal,
+      actorName,
+      reason: reason || "—",
+      createdAt: new Date().toISOString()
+    });
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function toEnglishDigits(str) {
+    return String(str)
+      .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("fa-IR");
+  }
+
+  function toast(msg) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const el = document.createElement("div");
+    el.className = "fade-up rounded-2xl border border-amber-400/40 bg-[#0b1f1a]/95 px-4 py-2.5 text-center text-sm font-bold text-amber-100 shadow-2xl backdrop-blur";
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.25s";
+      setTimeout(() => el.remove(), 260);
+    }, 2700);
+  }
+
+  function copyText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast("کپی شد")).catch(() => fallbackCopy(text));
+    } else fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      toast("کپی شد");
+    } catch (e) { toast("کد: " + text); }
+  }
+
+  function genCode(len, prefix) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = prefix || "";
+    for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function generateUniqueCode(len, prefix) {
+    let code = "";
+    do { code = genCode(len, prefix); }
+    while (
+      db.studentCodes.some((c) => c.code === code) ||
+      db.users.some((u) => u.personalCode === code || u.accessCode === code) ||
+      db.quantumCodes.some((q) => q.code === code)
+    );
+    return code;
+  }
+
+  // ── Logo & Avatar SVG ──
+  function renderLogo(size, customOverride) {
+    const imgSrc = customOverride !== undefined ? customOverride : (db.settings.logo_image || "");
+    if (imgSrc) {
+      return `<img src="${esc(imgSrc)}" alt="لوگوی هیئت" style="width:${size}px;height:${size}px;" class="shrink-0 rounded-full border-2 border-amber-400/80 bg-[#0b1f1a] object-cover shadow-lg" />`;
+    }
+    return `
+      <svg width="${size}" height="${size}" viewBox="0 0 64 64" class="shrink-0" role="img" aria-label="لوگوی هیئت">
+        <defs>
+          <linearGradient id="lg-g-${size}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6e27a" />
+            <stop offset="55%" stop-color="#d4af37" />
+            <stop offset="100%" stop-color="#9a7b1e" />
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="#0b1f1a" stroke="url(#lg-g-${size})" stroke-width="2.5" />
+        <path d="M40 14 A19 19 0 1 0 40 50 A15 15 0 1 1 40 14 Z" fill="url(#lg-g-${size})" />
+        <path d="M42 24 L44 29 L49.5 29.2 L45.2 32.4 L46.8 37.8 L42 34.6 L37.2 37.8 L38.8 32.4 L34.5 29.2 L40 29 Z" fill="#f6e27a" />
+        <path d="M14 52 Q32 44 50 52" stroke="url(#lg-g-${size})" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </svg>
+    `;
+  }
+
+  const SKIN_COLORS = { s1: "#f6d3a7", s2: "#eab98a", s3: "#c98d5e", s4: "#8d5a3b" };
+  const HAIR_COLOR_MAP = { c1: "#2b2118", c2: "#6b4226", c3: "#3a3a3a", "c-gold": "#d4af37", "c-silver": "#c9ccd6", "c-red": "#a93226" };
+  const OUTFIT_COLORS = { o1: "#0f766e", o2: "#1e3a5f", o3: "#475569", "o-gold": "#b8860b", "o-emerald": "#047857", "o-ruby": "#9f1239" };
+  const BANNER_GRADIENTS = {
+    b1: ["#0f2027", "#2c5364"], b2: ["#232526", "#5a4a3a"],
+    "b-galaxy": ["#1a0533", "#4a0e4e"], "b-sunset": ["#ff9966", "#ff5e62"],
+    "b-ocean": ["#1a2980", "#26d0ce"], "b-forest": ["#134e5e", "#71b280"]
+  };
+  const FRAME_STYLES = {
+    f1: { stroke: "#334155", width: 3 }, f2: { stroke: "#10b981", width: 6 },
+    "f-gold": { stroke: "#d4af37", width: 8, glow: "#f6e27a" },
+    "f-diamond": { stroke: "#a5f3fc", width: 8, glow: "#e0f2fe" },
+    "f-ruby": { stroke: "#e11d48", width: 7, glow: "#fda4af" }
+  };
+
+  let avSeq = 0;
+  function renderAvatar(cfg, size) {
+    const c = cfg || DEFAULT_AVATAR;
+    const skin = SKIN_COLORS[c.skin] || SKIN_COLORS.s1;
+    const hairColor = HAIR_COLOR_MAP[c.hairColor] || HAIR_COLOR_MAP.c1;
+    const outfit = OUTFIT_COLORS[c.outfit] || OUTFIT_COLORS.o1;
+    const banner = BANNER_GRADIENTS[c.banner] || BANNER_GRADIENTS.b1;
+    const frame = FRAME_STYLES[c.frame] || FRAME_STYLES.f1;
+    const uid = "av" + (++avSeq);
+
+    let hairSvg = `<path d="M57 88 C57 54 76 40 100 40 C124 40 143 54 143 88 C143 72 132 62 100 62 C68 62 57 72 57 88 Z" fill="${hairColor}" />`;
+    if (c.hair === "h2") hairSvg = `<g fill="${hairColor}"><circle cx="66" cy="66" r="14"/><circle cx="82" cy="54" r="15"/><circle cx="100" cy="49" r="16"/><circle cx="118" cy="54" r="15"/><circle cx="134" cy="66" r="14"/><circle cx="60" cy="80" r="11"/><circle cx="140" cy="80" r="11"/></g>`;
+    else if (c.hair === "h3") hairSvg = `<path d="M56 140 L56 84 C56 52 76 38 100 38 C124 38 144 52 144 84 L144 140 C144 148 136 150 132 142 L130 96 C130 70 118 60 100 60 C82 60 70 70 70 96 L68 142 C64 150 56 148 56 140 Z" fill="${hairColor}" />`;
+
+    let badgeSvg = "";
+    if (c.badge === "bd-star") badgeSvg = `<g transform="translate(158,158)"><circle r="17" fill="#0f172a" stroke="#d4af37" stroke-width="2.5"/><path d="M0 -9 L2.6 -2.8 L9.5 -2.6 L4.2 1.8 L5.8 8.5 L0 4.8 L-5.8 8.5 L-4.2 1.8 L-9.5 -2.6 L-2.6 -2.8 Z" fill="#facc15"/></g>`;
+    else if (c.badge === "bd-moon") badgeSvg = `<g transform="translate(158,158)"><circle r="17" fill="#0f172a" stroke="#d4af37" stroke-width="2.5"/><path d="M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z" fill="#fde68a"/></g>`;
+    else if (c.badge === "bd-sun") badgeSvg = `<g transform="translate(158,158)"><circle r="17" fill="#0f172a" stroke="#d4af37" stroke-width="2.5"/><circle r="6" fill="#fbbf24"/></g>`;
+
+    return `
+      <svg width="${size}" height="${size}" viewBox="0 0 200 200" style="border-radius:${Math.max(10, Math.round(size * 0.14))}px;display:block;flex-shrink:0;" role="img" aria-label="آواتار">
+        <defs>
+          <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${banner[0]}" /><stop offset="100%" stop-color="${banner[1]}" /></linearGradient>
+          <clipPath id="cl-${uid}"><rect x="4" y="4" width="192" height="192" rx="20" /></clipPath>
+        </defs>
+        <g clip-path="url(#cl-${uid})">
+          <rect x="4" y="4" width="192" height="192" fill="url(#bg-${uid})" />
+          <path d="M38 200 C38 162 66 146 100 146 C134 146 162 162 162 200 Z" fill="${outfit}" />
+          <path d="M84 148 L100 162 L116 148 L116 156 L100 170 L84 156 Z" fill="#ffffff" opacity="0.25" />
+          <rect x="88" y="128" width="24" height="22" rx="8" fill="${skin}" />
+          <ellipse cx="100" cy="94" rx="43" ry="47" fill="${skin}" />
+          <circle cx="57" cy="98" r="7" fill="${skin}" /><circle cx="143" cy="98" r="7" fill="${skin}" />
+          ${hairSvg}
+          <path d="M74 88 Q84 83 94 87" stroke="${hairColor}" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M106 87 Q116 83 126 88" stroke="${hairColor}" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="84" cy="98" rx="5" ry="6.5" fill="#1f2937" /><ellipse cx="116" cy="98" rx="5" ry="6.5" fill="#1f2937" />
+          <circle cx="85.5" cy="95.5" r="1.8" fill="#fff" /><circle cx="117.5" cy="95.5" r="1.8" fill="#fff" />
+          <path d="M86 122 Q100 133 114 122" stroke="#7c4a2d" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </g>
+        <rect x="4" y="4" width="192" height="192" rx="20" fill="none" stroke="${frame.stroke}" stroke-width="${frame.width}" />
+        ${frame.glow ? `<rect x="4" y="4" width="192" height="192" rx="20" fill="none" stroke="${frame.glow}" stroke-width="1.5" opacity="0.7" />` : ""}
+        ${badgeSvg}
+      </svg>
+    `;
+  }
+
+  // ── Core Domain Helpers ──
+  function getStudentsSorted() {
+    return db.users.filter((u) => u.role === "student" && !u.isBanned).slice().sort((a, b) => b.points - a.points);
+  }
+  // Independent Group Points (NOT sum of members!)
+  function getGroupsSorted() {
+    return db.groups.map((g) => ({
+      ...g,
+      memberCount: (g.memberIds || []).length,
+      points: Number(g.points || 0)
+    })).sort((a, b) => b.points - a.points);
+  }
+  function getUserGroup(uid) {
+    return db.groups.find((g) => (g.memberIds || []).includes(uid)) || null;
+  }
+  function getMissionProg(userId, missionId) {
+    return db.missionProgress[`${userId}:${missionId}`] || { progress: 0, completed: false };
+  }
+  function advanceMission(user, missionId, delta) {
+    const m = db.missions.find((x) => x.id === missionId && x.active !== false);
+    if (!m) return false;
+    const key = `${user.id}:${m.id}`;
+    const cur = db.missionProgress[key] || { progress: 0, completed: false };
+    if (cur.completed) return false;
+    const nextProg = Math.min(m.target, cur.progress + delta);
+    const done = nextProg >= m.target;
+    db.missionProgress[key] = { progress: nextProg, completed: done };
+    if (done) {
+      if (m.rewardPoints > 0) {
+        logAudit("user", `${user.firstName} ${user.lastName}`, "امتیاز فردی", user.points, user.points + m.rewardPoints, "سیستم مأموریت", m.title);
+        user.points += m.rewardPoints;
+      }
+      if (m.rewardTokens > 0) {
+        logAudit("user", `${user.firstName} ${user.lastName}`, "توکن", user.tokens, user.tokens + m.rewardTokens, "سیستم مأموریت", m.title);
+        user.tokens += m.rewardTokens;
+      }
+      if (m.badgeId && !user.badgeIds.includes(m.badgeId)) user.badgeIds.push(m.badgeId);
+      db.notifications.unshift({
+        id: ++db.nextId, userId: user.id,
+        title: `مأموریت «${m.title}» کامل شد!`,
+        body: `پاداش شما: ${m.rewardPoints} امتیاز و ${m.rewardTokens} توکن.`,
+        isRead: false, createdAt: new Date().toISOString()
+      });
+      toast(`مأموریت «${m.title}» کامل شد!`);
+    }
+    saveDb();
+    return done;
+  }
+
+  function addSalawat(n) {
+    const user = getUser();
+    if (!user) return;
+    user.totalSalawat = (user.totalSalawat || 0) + n;
+    state.sessionSalawat += n;
+    db.missions.forEach((m) => {
+      if (m.title.includes("صلوات") && m.missionType === "progress") advanceMission(user, m.id, n);
+    });
+    saveDb(); render();
+  }
+
+  function clearQuizTimer() {
+    if (state.quizTimerId) { clearInterval(state.quizTimerId); state.quizTimerId = null; }
+  }
+  function startQuizTimer() {
+    clearQuizTimer();
+    state.quizTimeLeft = 15;
+    state.quizTimerId = setInterval(() => {
+      state.quizTimeLeft -= 1;
+      const b = document.getElementById("quiz-timer-badge");
+      if (b) b.textContent = String(Math.max(0, state.quizTimeLeft));
+      if (state.quizTimeLeft <= 0) { clearQuizTimer(); handleQuizAnswer(-1); }
+    }, 1000);
+  }
+  function startQuizGame() {
+    state.quizQs = db.quizQuestions.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+    state.quizIdx = 0; state.quizSelected = null; state.quizCorrect = 0; state.quizDone = false;
+    state.gameMode = "quiz"; render(); startQuizTimer();
+  }
+  function handleQuizAnswer(idx) {
+    if (state.quizSelected !== null || state.quizDone) return;
+    clearQuizTimer();
+    state.quizSelected = idx;
+    const q = state.quizQs[state.quizIdx];
+    if (idx === q.answerIndex) state.quizCorrect += 1;
+    render();
+    setTimeout(() => {
+      if (state.gameMode !== "quiz") return;
+      if (state.quizIdx + 1 >= state.quizQs.length) {
+        state.quizDone = true;
+        const user = getUser();
+        if (user) {
+          const earned = state.quizCorrect * 10;
+          if (earned > 0) {
+            logAudit("user", `${user.firstName} ${user.lastName}`, "امتیاز فردی", user.points, user.points + earned, "مسابقه احکام", `${state.quizCorrect} پاسخ درست`);
+            user.points += earned;
+          }
+          if (state.quizCorrect >= 8 && !user.badgeIds.includes(4)) { user.badgeIds.push(4); toast("نشان دانش را دریافت کردید!"); }
+          toast(`+${earned} امتیاز از مسابقه احکام`);
+          saveDb();
+        }
+        render();
+      } else {
+        state.quizIdx += 1; state.quizSelected = null; render(); startQuizTimer();
+      }
+    }, 900);
+  }
+
+  function playSplash(isPreview) {
+    if (splashTimerId) clearTimeout(splashTimerId);
+    state.splashDone = false; state.splashPreviewing = !!isPreview; render();
+    const dur = Math.max(700, Number(db.settings.splash_duration || 1800));
+    splashTimerId = setTimeout(() => { state.splashDone = true; state.splashPreviewing = false; render(); }, dur);
+  }
+
+  function navigate(route, extra) {
+    clearQuizTimer();
+    if (route !== "games") state.gameMode = "menu";
+    state.drawerOpen = false;
+    state.route = route;
+    if (route === "profile_other" && extra) state.profileViewId = extra;
+    if (route === "notifications") {
+      const u = getUser();
+      if (u) { db.notifications.forEach((n) => { if (n.userId === u.id) n.isRead = true; }); saveDb(); }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    render();
+  }
+
+  function exportCsvPayments() {
+    const header = ["شناسه", "کاربر", "عنوان پرداخت", "مبلغ (تومان)", "روش", "کد پیگیری", "وضعیت", "علت رد", "تاریخ"];
+    const rows = db.payments.map((p) => {
+      const u = db.users.find((x) => x.id === p.userId);
+      const st = p.status === "approved" ? "تأییدشده" : p.status === "rejected" ? "ردشده" : "در انتظار بررسی";
+      return [p.id, u ? `${u.firstName} ${u.lastName}` : "-", p.itemTitle, p.amount, p.method === "online" ? "آنلاین" : "کارت‌به‌کارت", p.trackingCode || "-", st, p.rejectReason || "-", new Date(p.createdAt).toLocaleDateString("fa-IR")];
+    });
+    const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `financial-report-${Date.now()}.csv`;
+    a.click();
+    toast("خروجی اکسل (CSV) دانلود شد");
+  }
+
+  function downloadBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `heyat-itikaf-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    logAudit("system", "پشتیبان‌گیری", "بکاپ JSON", "-", "دانلود شد", "مدیر اصلی", "پشتیبان دستی");
+    saveDb();
+    toast("فایل پشتیبان دانلود شد");
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // 1) SPLASH & ROLE SELECTION
+  // ═══════════════════════════════════════════════════════════════
+  function renderSplash() {
+    const anim = db.settings.splash_animation || "zoom";
+    const animCls = anim === "none" ? "" : `motion-${anim}`;
+    const splashImg = db.settings.splash_image || db.settings.logo_image || "";
+    return `
+      <div class="gaming-bg flex min-h-screen flex-col items-center justify-center gap-6 px-6">
+        <div class="${animCls} rounded-full neon-ring">${renderLogo(128, splashImg)}</div>
+        <h1 class="fade-up text-3xl font-black tracking-tight text-amber-100">${esc(db.settings.logo_text || "هیئت اعتکاف")}</h1>
+        <p class="fade-up text-sm text-emerald-200/75">${esc(db.settings.splash_subtitle || "")}</p>
+        <div class="mt-2 h-1.5 w-44 overflow-hidden rounded-full bg-white/10">
+          <div class="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-l from-amber-400 to-emerald-400"></div>
+        </div>
+        <button data-action="skip-splash" class="mt-4 rounded-xl border border-white/15 px-4 py-2 text-xs text-white/60 hover:text-white">رد کردن</button>
+      </div>
+    `;
+  }
+
+  function renderRoleSelect() {
+    return `
+      <div class="gaming-bg min-h-screen w-full">
+        <div class="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-8">
+          <div class="flex flex-col items-center gap-3 pt-6">
+            <div class="neon-ring rounded-full">${renderLogo(92)}</div>
+            <h1 class="text-2xl font-black text-amber-100">${esc(db.settings.logo_text || "هیئت اعتکاف")}</h1>
+            <p class="text-center text-sm text-emerald-100/70">ورود به پلتفرم — نقش خود را انتخاب کنید</p>
+          </div>
+
+          <div class="mt-10 flex flex-col gap-4">
+            <button data-action="go-onboarding" class="glass-card card-3d flex items-center gap-4 rounded-3xl border-emerald-400/30 p-5 text-right active:scale-[0.98]">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300"><i data-lucide="graduation-cap" class="h-7 w-7"></i></span>
+              <span>
+                <span class="block text-lg font-extrabold">دانش‌آموز</span>
+                <span class="block text-xs text-emerald-100/65">ورود یا ثبت‌نام با کد اختصاصی مدیر</span>
+              </span>
+            </button>
+
+            <button data-action="open-staff" data-role="coach" class="glass-card card-3d flex items-center gap-4 rounded-3xl border-cyan-400/30 p-5 text-right active:scale-[0.98]">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-300"><i data-lucide="users" class="h-7 w-7"></i></span>
+              <span>
+                <span class="block text-lg font-extrabold">پنل مربی</span>
+                <span class="block text-xs text-cyan-100/65">ورود مستقل مربیان با کد اختصاصی</span>
+              </span>
+            </button>
+
+            <button data-action="open-staff" data-role="admin" class="glass-card card-3d flex items-center gap-4 rounded-3xl border-rose-400/35 p-5 text-right active:scale-[0.98]">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-300"><i data-lucide="shield-check" class="h-7 w-7"></i></span>
+              <span>
+                <span class="block text-lg font-extrabold">پنل مدیریت کل</span>
+                <span class="block text-xs text-rose-100/65">کنترل جامع سیستم با کد اختصاصی مدیر</span>
+              </span>
+            </button>
+          </div>
+
+          ${state.staffModalRole ? `
+            <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-4 backdrop-blur-sm sm:items-center">
+              <div class="fade-up glass-card w-full max-w-sm rounded-3xl p-6">
+                <div class="mb-4 flex items-center gap-3">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-xl ${state.staffModalRole === "admin" ? "bg-rose-500/20 text-rose-300" : "bg-cyan-500/20 text-cyan-300"}">
+                    <i data-lucide="key-round" class="h-5 w-5"></i>
+                  </span>
+                  <div>
+                    <h2 class="font-extrabold">${state.staffModalRole === "admin" ? "ورود مدیر اصلی" : "ورود مربی"}</h2>
+                    <p class="text-xs text-white/50">کد دسترسی اختصاصی خود را وارد کنید</p>
+                  </div>
+                </div>
+                <input id="staff-code-input" type="password" value="${esc(state.staffCodeInput)}" placeholder="کد دسترسی" dir="ltr"
+                  class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-center text-lg tracking-widest outline-none focus:border-amber-400/70" />
+                ${state.staffErr ? `<p class="mt-3 rounded-xl bg-rose-500/15 px-3 py-2 text-center text-sm text-rose-300">${esc(state.staffErr)}</p>` : ""}
+                <div class="mt-5 flex gap-3">
+                  <button data-action="submit-staff" class="flex-1 rounded-2xl bg-amber-500 py-3 font-extrabold text-emerald-950 hover:bg-amber-400">ورود</button>
+                  <button data-action="close-staff" class="rounded-2xl border border-white/15 px-5 py-3 text-white/70">انصراف</button>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderOnboarding() {
+    const STEPS = ["کد اختصاصی مدیر", "مشخصات شخصی", "نام کاربری", "کاراکتر سه‌بعدی"];
+    const inputCls = "w-full rounded-2xl border border-white/15 bg-black/35 px-4 py-3 outline-none focus:border-amber-400/60 placeholder:text-white/30";
+    const optRow = (title, field, list) => `
+      <div>
+        <p class="mb-2 text-sm font-bold text-amber-100/80">${title}</p>
+        <div class="flex flex-wrap gap-2">
+          ${list.filter((o) => o.free).map((o) => `<button data-action="ob-avatar" data-field="${field}" data-val="${o.id}" class="rounded-xl border px-3 py-2 text-sm ${state.obAvatar[field] === o.id ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">${esc(o.name)}</button>`).join("")}
+        </div>
+      </div>
+    `;
+
+    let body = "";
+    if (state.obStep === 0) {
+      body = `
+        <div class="fade-up flex flex-col gap-5">
+          <div class="flex flex-col items-center gap-3 text-center">
+            <span class="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-500/15 text-amber-300"><i data-lucide="key-round" class="h-8 w-8"></i></span>
+            <h2 class="text-xl font-black">کد اختصاصی دانش‌آموز</h2>
+            <p class="text-sm text-white/55">کد ۵ کاراکتری دریافتی از مدیر را وارد کنید. اگر قبلاً ثبت‌نام کرده‌اید مستقیماً وارد حسابتان می‌شوید.</p>
+          </div>
+          <input id="ob-code" value="${esc(state.obCode)}" placeholder="کد دانش‌آموزی" maxlength="10" dir="ltr" class="${inputCls} text-center text-xl tracking-[0.3em] uppercase" />
+          ${state.obErr ? `<p class="rounded-xl bg-rose-500/15 px-3 py-2 text-center text-sm text-rose-300">${esc(state.obErr)}</p>` : ""}
+          <button data-action="ob-check-code" class="flex items-center justify-center gap-2 rounded-2xl bg-amber-500 py-4 font-extrabold text-emerald-950">بررسی کد و ادامه <i data-lucide="arrow-left" class="h-5 w-5"></i></button>
+        </div>
+      `;
+    } else if (state.obStep === 1) {
+      body = `
+        <div class="fade-up flex flex-col gap-4">
+          <h2 class="text-center text-xl font-black">مشخصات شخصی</h2>
+          <input id="ob-first" value="${esc(state.obFirst)}" placeholder="نام" class="${inputCls}" />
+          <input id="ob-last" value="${esc(state.obLast)}" placeholder="نام خانوادگی" class="${inputCls}" />
+          <input id="ob-phone" value="${esc(state.obPhone)}" placeholder="شماره موبایل (اختیاری)" inputmode="numeric" maxlength="11" dir="ltr" class="${inputCls} text-center" />
+          <select id="ob-grade" class="${inputCls} bg-[#0b1f1a]">${GRADES.map((g) => `<option value="${esc(g)}" ${state.obGrade === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
+          <input id="ob-school" value="${esc(state.obSchool)}" placeholder="نام مدرسه" class="${inputCls}" />
+          ${state.obErr ? `<p class="rounded-xl bg-rose-500/15 px-3 py-2 text-center text-sm text-rose-300">${esc(state.obErr)}</p>` : ""}
+          <button data-action="ob-next-1" class="rounded-2xl bg-amber-500 py-4 font-extrabold text-emerald-950">ادامه</button>
+        </div>
+      `;
+    } else if (state.obStep === 2) {
+      body = `
+        <div class="fade-up flex flex-col gap-5">
+          <h2 class="text-center text-xl font-black">نام کاربری یکتا</h2>
+          <p class="rounded-xl bg-rose-500/10 px-3 py-2 text-center text-xs text-rose-300">نام کاربری پس از ثبت‌نام قابل تغییر نیست.</p>
+          <input id="ob-user" value="${esc(state.obUser)}" placeholder="username" dir="ltr" class="${inputCls} text-center text-lg" />
+          ${state.obErr ? `<p class="rounded-xl bg-rose-500/15 px-3 py-2 text-center text-sm text-rose-300">${esc(state.obErr)}</p>` : ""}
+          <button data-action="ob-next-2" class="rounded-2xl bg-amber-500 py-4 font-extrabold text-emerald-950">ادامه</button>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="fade-up flex flex-col gap-5 pb-8">
+          <h2 class="text-center text-xl font-black">ساخت کاراکتر اختصاصی</h2>
+          <div class="flex justify-center"><div class="floaty">${renderAvatar(state.obAvatar, 175)}</div></div>
+          ${optRow("بنر", "banner", BANNERS)}
+          ${optRow("رنگ پوست", "skin", SKINS)}
+          ${optRow("مدل مو", "hair", HAIRS)}
+          ${optRow("رنگ مو", "hairColor", HAIR_COLORS)}
+          ${optRow("لباس", "outfit", OUTFITS)}
+          ${optRow("قاب", "frame", FRAMES)}
+          <button data-action="ob-finish" class="rounded-2xl bg-amber-500 py-4 font-extrabold text-emerald-950">ورود به اپلیکیشن</button>
+        </div>
+      `;
+    }
+    return `
+      <div class="gaming-bg min-h-screen w-full">
+        <div class="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-6">
+          <div class="flex items-center gap-3">
+            <button data-action="ob-back" class="rounded-xl border border-white/15 p-2 text-white/75"><i data-lucide="arrow-right" class="h-5 w-5"></i></button>
+            ${renderLogo(36)}
+            <div class="flex-1"><h1 class="font-extrabold">ورود و ثبت‌نام دانش‌آموز</h1><p class="text-xs text-white/50">مرحله ${state.obStep + 1} از ${STEPS.length} — ${STEPS[state.obStep]}</p></div>
+          </div>
+          <div class="mt-5 flex gap-1.5">${STEPS.map((_, i) => `<div class="h-1.5 flex-1 rounded-full ${i <= state.obStep ? "bg-amber-400" : "bg-white/10"}"></div>`).join("")}</div>
+          <div class="mt-8 flex-1">${body}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // 2) DEDICATED ADMIN CONTROL CENTER (COMPLETELY SEPARATE SHELL)
+  // ═══════════════════════════════════════════════════════════════
+  function renderAdminShell(admin) {
+    const inputCls = "w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-sm outline-none focus:border-rose-400/70 placeholder:text-white/30";
+    const students = db.users.filter((u) => u.role === "student");
+    const coaches = db.users.filter((u) => u.role === "coach");
+    const unusedCodes = db.studentCodes.filter((c) => !c.usedByUserId).length;
+    const pendingPays = db.payments.filter((p) => p.status === "pending").length;
+    const approvedSum = db.payments.filter((p) => p.status === "approved").reduce((s, p) => s + Number(p.amount || 0), 0);
+    const totalPts = students.reduce((s, u) => s + (u.points || 0), 0);
+    const totalTok = students.reduce((s, u) => s + (u.tokens || 0), 0);
+
+    const TABS = [
+      { key: "dashboard", label: "داشبورد", icon: "layout-dashboard" },
+      { key: "codes", label: "کدها و مربیان", icon: "key-round" },
+      { key: "users", label: "دانش‌آموزان", icon: "users" },
+      { key: "groups", label: "گروه‌ها و امتیاز", icon: "trophy" },
+      { key: "finance", label: `مالی (${pendingPays})`, icon: "credit-card" },
+      { key: "about_cms", label: "درباره ما", icon: "file-video" },
+      { key: "content", label: "محتوا و رویداد", icon: "target" },
+      { key: "quantum", label: "کوانتوم", icon: "qr-code" },
+      { key: "branding", label: "لوگو و شروع", icon: "sparkles" },
+      { key: "backup", label: "بکاپ و دوره", icon: "database" }
+    ];
+
+    let body = "";
+    if (state.adminTab === "dashboard") {
+      body = `
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-sky-300">${students.length}</p><p class="text-xs text-white/55">دانش‌آموز</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-cyan-300">${coaches.length}</p><p class="text-xs text-white/55">مربی</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-emerald-300">${db.groups.length}</p><p class="text-xs text-white/55">گروه فعال</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-amber-300">${unusedCodes}</p><p class="text-xs text-white/55">کد آزاد دانش‌آموز</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-amber-200">${fmtNum(totalPts)}</p><p class="text-xs text-white/55">امتیاز کل</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-violet-300">${fmtNum(totalTok)}</p><p class="text-xs text-white/55">توکن توزیع‌شده</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-rose-300">${pendingPays}</p><p class="text-xs text-white/55">رسید در انتظار</p></div>
+          <div class="glass-card rounded-2xl p-4 text-center"><p class="text-xl font-black text-emerald-300">${fmtNum(approvedSum)}</p><p class="text-xs text-white/55">پرداخت تأییدشده (تومان)</p></div>
+        </div>
+        <div class="glass-card mt-4 rounded-3xl p-4">
+          <h3 class="mb-3 flex items-center gap-2 font-extrabold text-amber-200"><i data-lucide="scroll-text" class="h-4 w-4"></i> آخرین گزارش‌های ثبت‌شده (تاریخچه غیرقابل‌حذف)</h3>
+          <div class="thin-scroll max-h-72 overflow-y-auto flex flex-col gap-2">
+            ${db.auditLog.length === 0 ? `<p class="py-6 text-center text-sm text-white/40">هنوز رویدادی ثبت نشده است</p>` : db.auditLog.slice(0, 30).map((l) => `
+              <div class="rounded-2xl border border-white/10 bg-black/30 px-3 py-2.5 text-xs">
+                <div class="flex items-center justify-between font-bold text-amber-200">
+                  <span>${esc(l.targetName)} — ${esc(l.field)}</span>
+                  <span class="text-white/40">${new Date(l.createdAt).toLocaleTimeString("fa-IR")}</span>
+                </div>
+                <p class="mt-1 text-white/70">تغییر: ${esc(l.oldVal)} ← <strong class="text-emerald-300">${esc(l.newVal)}</strong> | توسط: ${esc(l.actorName)} | علت: ${esc(l.reason)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (state.adminTab === "codes") {
+      body = `
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="glass-card rounded-3xl p-4">
+            <h3 class="mb-2 font-extrabold text-amber-200">صدور کد ۵ کاراکتری دانش‌آموز</h3>
+            <p class="mb-3 text-xs text-white/55">دانش‌آموزان فقط با کد صادرشده از اینجا می‌توانند ثبت‌نام یا وارد شوند.</p>
+            <div class="flex gap-2">
+              <input id="adm-code-label" value="${esc(state.adminCodeLabel)}" placeholder="نام یا یادداشت (اختیاری)" class="${inputCls}" />
+              <button data-action="adm-gen-one-code" class="shrink-0 rounded-2xl bg-amber-500 px-4 text-sm font-extrabold text-emerald-950">ساخت ۱ کد</button>
+            </div>
+            <div class="mt-2.5 flex gap-2">
+              <input id="adm-code-batch" value="${esc(state.adminCodeBatch)}" inputmode="numeric" class="w-20 rounded-2xl border border-white/15 bg-black/40 px-3 py-2 text-center text-sm font-bold" />
+              <button data-action="adm-gen-batch-codes" class="flex-1 rounded-2xl border border-amber-400/40 bg-amber-500/15 py-2 text-xs font-extrabold text-amber-200">صدور گروهی کد</button>
+              ${unusedCodes > 0 ? `<button data-action="adm-copy-unused" class="rounded-2xl border border-white/15 px-3 py-2 text-xs text-white/75">کپی آزادها</button>` : ""}
+            </div>
+            <div class="thin-scroll mt-3 max-h-72 overflow-y-auto flex flex-col gap-2">
+              ${db.studentCodes.length === 0 ? `<p class="py-6 text-center text-xs text-white/40">هنوز کدی صادر نشده است</p>` : db.studentCodes.map((c) => {
+                const owner = c.usedByUserId ? db.users.find((u) => u.id === c.usedByUserId) : null;
+                return `
+                  <div class="flex items-center justify-between rounded-2xl border px-3 py-2.5 ${owner ? "border-emerald-400/25 bg-emerald-900/15" : "border-white/10 bg-black/25"}">
+                    <div class="min-w-0">
+                      <p class="font-black tracking-widest text-amber-200" dir="ltr">${esc(c.code)}</p>
+                      <p class="text-[11px] text-white/55">${owner ? `متصل به: ${esc(owner.firstName)} ${esc(owner.lastName)}` : (c.label || "آزاد")}</p>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <button data-action="copy-text" data-text="${esc(c.code)}" class="rounded-xl border border-white/15 p-2 text-amber-300"><i data-lucide="copy" class="h-3.5 w-3.5"></i></button>
+                      ${!owner ? `<button data-action="adm-del-code" data-id="${c.id}" class="rounded-xl border border-rose-400/25 p-2 text-rose-300"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4">
+            <h3 class="mb-2 font-extrabold text-cyan-200">مدیریت حساب و کد اختصاصی مربیان</h3>
+            <p class="mb-3 text-xs text-white/55">هر مربی کد ورود اختصاصی خودش را دارد و فقط گروه خودش را می‌بیند.</p>
+            <div class="flex flex-col gap-2">
+              <input id="nc-name" value="${esc(state.newCoachName)}" placeholder="نام و نام خانوادگی مربی" class="${inputCls}" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="nc-phone" value="${esc(state.newCoachPhone)}" placeholder="شماره موبایل" dir="ltr" class="${inputCls}" />
+                <input id="nc-code" value="${esc(state.newCoachCode)}" placeholder="کد اختصاصی (خالی=خودکار)" dir="ltr" class="${inputCls}" />
+              </div>
+              <button data-action="adm-add-coach" class="rounded-2xl bg-cyan-500 py-2.5 text-sm font-extrabold text-slate-950">ایجاد حساب مربی</button>
+            </div>
+            <div class="thin-scroll mt-3 max-h-64 overflow-y-auto flex flex-col gap-2">
+              ${coaches.map((c) => `
+                <div class="flex items-center justify-between rounded-2xl border p-3 ${c.isBanned ? "border-rose-400/35 bg-rose-900/20" : "border-white/10 bg-black/25"}">
+                  <div>
+                    <p class="text-sm font-extrabold">${esc(c.firstName)} ${esc(c.lastName)}</p>
+                    <p class="text-xs text-cyan-300" dir="ltr">کد ورود: ${esc(c.accessCode)}</p>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button data-action="copy-text" data-text="${esc(c.accessCode)}" class="rounded-xl border border-white/15 px-2.5 py-1.5 text-xs text-amber-300">کپی کد</button>
+                    <button data-action="admin-ban" data-uid="${c.id}" class="rounded-xl px-2.5 py-1.5 text-xs font-bold ${c.isBanned ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${c.isBanned ? "فعال‌سازی" : "مسدود"}</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (state.adminTab === "users") {
+      const q = state.adminSearch.trim().toLowerCase();
+      const filtered = students.filter((u) => !q || u.username.toLowerCase().includes(q) || u.firstName.includes(state.adminSearch.trim()) || u.lastName.includes(state.adminSearch.trim()) || (u.personalCode || "").toLowerCase().includes(q));
+      body = `
+        <div class="flex flex-col gap-3">
+          <input id="admin-search" value="${esc(state.adminSearch)}" placeholder="جستجوی دانش‌آموز با نام، نام کاربری یا کد…" class="${inputCls}" />
+          ${filtered.length === 0 ? `<p class="py-10 text-center text-sm text-white/40">هنوز دانش‌آموزی ثبت‌نام نکرده است</p>` : filtered.map((u) => {
+            const grp = getUserGroup(u.id);
+            return `
+              <div class="glass-card rounded-3xl p-4 ${u.isBanned ? "border-rose-500/50" : ""}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    ${renderAvatar(u.avatarConfig, 46)}
+                    <div>
+                      <p class="font-extrabold">${esc(u.firstName)} ${esc(u.lastName)} <span class="rounded-lg bg-white/10 px-2 py-0.5 text-[11px] text-amber-300">سطح ${getLevel(u.points)}</span></p>
+                      <p class="text-xs text-white/50" dir="ltr">@${esc(u.username)} • کد: ${esc(u.personalCode)} ${grp ? `• گروه: ${esc(grp.name)}` : ""}</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <span class="rounded-xl bg-amber-500/15 px-3 py-1.5 text-sm font-extrabold text-amber-300">★ ${u.points} امتیاز</span>
+                    <span class="rounded-xl bg-sky-500/15 px-3 py-1.5 text-sm font-extrabold text-sky-300">🪙 ${u.tokens} توکن</span>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <input data-adj-p="${u.id}" value="${esc(state.adjPointsInput[u.id] || "")}" placeholder="تغییر امتیاز (مثلاً 50 یا -20)" class="${inputCls}" />
+                  <input data-adj-t="${u.id}" value="${esc(state.adjTokensInput[u.id] || "")}" placeholder="تغییر توکن (مثلاً 30 یا -10)" class="${inputCls}" />
+                  <input data-adj-r="${u.id}" value="${esc(state.adjReasonInput[u.id] || "")}" placeholder="علت تغییر (ثبت در تاریخچه)" class="${inputCls}" />
+                </div>
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  <button data-action="adm-apply-user-balance" data-uid="${u.id}" class="rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-extrabold text-emerald-950">اعمال تغییر امتیاز/توکن</button>
+                  <button data-action="adm-zero-user" data-uid="${u.id}" data-field="points" class="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white/75">صفر کردن امتیاز</button>
+                  <button data-action="adm-zero-user" data-uid="${u.id}" data-field="tokens" class="rounded-xl bg-white/10 px-3 py-1.5 text-xs font-bold text-white/75">صفر کردن توکن</button>
+                  <button data-action="admin-ban" data-uid="${u.id}" class="rounded-xl px-3 py-1.5 text-xs font-bold ${u.isBanned ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${u.isBanned ? "رفع مسدودی" : "مسدود"}</button>
+                  ${db.groups.length > 0 ? `
+                    <select data-move-group="${u.id}" class="rounded-xl border border-white/15 bg-[#120d18] px-2.5 py-1.5 text-xs text-white/80">
+                      <option value="">انتقال به گروه…</option>
+                      <option value="0">خروج از گروه</option>
+                      ${db.groups.map((g) => `<option value="${g.id}" ${grp && grp.id === g.id ? "selected" : ""}>${esc(g.avatar)} ${esc(g.name)}</option>`).join("")}
+                    </select>
+                  ` : ""}
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${db.badges.map((b) => `<button data-action="admin-badge" data-uid="${u.id}" data-bid="${b.id}" class="rounded-lg px-2 py-1 text-[11px] font-bold ${(u.badgeIds || []).includes(b.id) ? "bg-emerald-500/20 text-emerald-300" : "bg-violet-500/15 text-violet-300"}">${esc(b.name)}</button>`).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else if (state.adminTab === "groups") {
+      body = `
+        <div class="flex flex-col gap-4">
+          <div class="glass-card rounded-3xl p-4">
+            <h3 class="mb-2 font-extrabold text-emerald-200">ساخت گروه جدید و تعیین مربی</h3>
+            <p class="mb-3 text-xs text-white/55">امتیاز گروهی کاملاً مستقل از مجموع امتیاز فردی اعضا است.</p>
+            <div class="grid gap-2 sm:grid-cols-2">
+              <input id="adm-grp-name" value="${esc(state.grpNewName)}" placeholder="نام گروه" class="${inputCls}" />
+              <select id="adm-grp-coach" class="${inputCls} bg-[#120d18]">
+                ${coaches.map((c) => `<option value="${c.id}" ${String(state.grpNewCoachId) === String(c.id) ? "selected" : ""}>مربی: ${esc(c.firstName)} ${esc(c.lastName)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${GROUP_AVATARS.map((a) => `<button data-action="adm-grp-av" data-val="${a}" class="flex h-10 w-10 items-center justify-center rounded-xl border text-lg ${state.grpNewAvatar === a ? "border-amber-400 bg-amber-500/20" : "border-white/10 bg-white/5"}">${a}</button>`).join("")}
+            </div>
+            <button data-action="adm-create-group" class="mt-3 w-full rounded-2xl bg-emerald-500 py-3 text-sm font-extrabold text-emerald-950">ایجاد گروه</button>
+          </div>
+
+          ${db.groups.length === 0 ? `<p class="py-8 text-center text-sm text-white/40">هنوز گروهی ساخته نشده است</p>` : db.groups.map((g) => {
+            const coach = db.users.find((u) => u.id === g.coachId);
+            return `
+              <div class="glass-card rounded-3xl p-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-2xl">${esc(g.avatar)}</span>
+                    <div>
+                      <p class="font-extrabold">${esc(g.name)}</p>
+                      <p class="text-xs text-white/50">مربی: ${coach ? esc(coach.firstName + " " + coach.lastName) : "تعیین‌نشده"} • ${(g.memberIds || []).length} عضو</p>
+                    </div>
+                  </div>
+                  <span class="rounded-2xl bg-amber-500/15 px-3.5 py-2 text-base font-black text-amber-300">★ ${g.points || 0} امتیاز گروهی</span>
+                </div>
+                <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                  <input data-gpts-in="${g.id}" value="${esc(state.grpPtsInput[g.id] || "")}" placeholder="تغییر امتیاز گروهی (مثلاً 100 یا -25)" class="${inputCls}" />
+                  <input data-greason-in="${g.id}" value="${esc(state.grpReasonInput[g.id] || "")}" placeholder="علت تغییر امتیاز گروه" class="${inputCls}" />
+                </div>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <button data-action="adm-apply-grp-pts" data-gid="${g.id}" class="rounded-xl bg-amber-500 px-4 py-2 text-xs font-extrabold text-emerald-950">اعمال امتیاز گروهی</button>
+                  <button data-action="adm-zero-grp-pts" data-gid="${g.id}" class="rounded-xl bg-white/10 px-3 py-2 text-xs font-bold text-white/75">صفر کردن امتیاز گروه</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else if (state.adminTab === "finance") {
+      body = `
+        <div class="flex flex-col gap-4">
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="glass-card rounded-3xl p-4">
+              <h3 class="mb-3 font-extrabold text-amber-200">تنظیمات کارت‌به‌کارت و درگاه آنلاین</h3>
+              <div class="flex flex-col gap-2.5">
+                <input id="fin-card" value="${esc(db.settings.bank_card_number)}" placeholder="شماره کارت ۱۶ رقمی مقصد" dir="ltr" class="${inputCls} text-center tracking-widest" />
+                <input id="fin-holder" value="${esc(db.settings.bank_card_holder)}" placeholder="نام و نام خانوادگی صاحب کارت" class="${inputCls}" />
+                <input id="fin-bank" value="${esc(db.settings.bank_name)}" placeholder="نام بانک (مثلاً بانک ملی)" class="${inputCls}" />
+                <button data-action="adm-toggle-online-pay" class="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-2.5 text-xs font-bold">
+                  <span>فعال‌بودن درگاه پرداخت آنلاین</span>
+                  <span class="rounded-lg px-2.5 py-1 ${db.settings.online_gateway_enabled ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/50"}">${db.settings.online_gateway_enabled ? "فعال" : "غیرفعال"}</span>
+                </button>
+                <button data-action="adm-save-bank" class="rounded-2xl bg-amber-500 py-2.5 text-sm font-extrabold text-emerald-950">ذخیره اطلاعات بانکی</button>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-4">
+              <h3 class="mb-3 font-extrabold text-emerald-200">تعریف عنوان پرداخت جدید (اختیاری)</h3>
+              <div class="flex flex-col gap-2.5">
+                <input id="pay-new-title" value="${esc(state.payNewTitle)}" placeholder="عنوان (مثلاً هزینه ثبت‌نام اعتکاف)" class="${inputCls}" />
+                <input id="pay-new-amount" value="${esc(state.payNewAmount)}" placeholder="مبلغ به تومان" inputmode="numeric" class="${inputCls}" />
+                <input id="pay-new-desc" value="${esc(state.payNewDesc)}" placeholder="توضیحات پرداخت" class="${inputCls}" />
+                <button data-action="adm-add-pay-item" class="rounded-2xl bg-emerald-500 py-2.5 text-sm font-extrabold text-emerald-950">افزودن عنوان پرداخت</button>
+              </div>
+              <div class="mt-3 flex flex-col gap-1.5">
+                ${db.paymentItems.map((pi) => `
+                  <div class="flex items-center justify-between rounded-xl bg-black/30 px-3 py-2 text-xs">
+                    <span class="font-bold">${esc(pi.title)} — <span class="text-amber-300">${fmtNum(pi.amount)} تومان</span></span>
+                    <button data-action="adm-del-pay-item" data-id="${pi.id}" class="text-rose-300">حذف</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sky-200">تراکنش‌ها و بررسی رسیدهای کارت‌به‌کارت</h3>
+              <button data-action="adm-export-csv" class="flex items-center gap-1.5 rounded-xl bg-emerald-500/20 px-3.5 py-2 text-xs font-extrabold text-emerald-300"><i data-lucide="download" class="h-4 w-4"></i> خروجی اکسل (CSV)</button>
+            </div>
+            ${db.payments.length === 0 ? `<p class="py-6 text-center text-sm text-white/40">هنوز تراکنش مالی ثبت نشده است</p>` : db.payments.map((p) => {
+              const u = db.users.find((x) => x.id === p.userId);
+              const badge = p.status === "approved" ? "bg-emerald-500/20 text-emerald-300" : p.status === "rejected" ? "bg-rose-500/20 text-rose-300" : "bg-amber-500/20 text-amber-300";
+              const stLabel = p.status === "approved" ? "تأییدشده" : p.status === "rejected" ? "ردشده" : "در انتظار بررسی";
+              return `
+                <div class="mb-3 rounded-2xl border border-white/10 bg-black/30 p-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold">${esc(p.itemTitle)} — <span class="text-amber-300">${fmtNum(p.amount)} تومان</span></p>
+                      <p class="text-xs text-white/55">پرداخت‌کننده: ${u ? esc(u.firstName + " " + u.lastName) : "—"} | روش: ${p.method === "online" ? "درگاه آنلاین" : "کارت‌به‌کارت"} | پیگیری: <span dir="ltr">${esc(p.trackingCode || "—")}</span></p>
+                    </div>
+                    <span class="rounded-xl px-3 py-1 text-xs font-extrabold ${badge}">${stLabel}</span>
+                  </div>
+                  ${p.receiptImage ? `<img src="${esc(p.receiptImage)}" alt="رسید واریز" class="mt-2.5 max-h-52 rounded-2xl border border-white/15 object-contain" />` : ""}
+                  ${p.rejectReason ? `<p class="mt-2 text-xs text-rose-300">علت رد: ${esc(p.rejectReason)}</p>` : ""}
+                  ${p.status === "pending" ? `
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      <button data-action="adm-pay-approve" data-id="${p.id}" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-emerald-950">تأیید رسید</button>
+                      <input data-reject-reason="${p.id}" value="${esc(state.rejectReasonInput[p.id] || "")}" placeholder="علت رد (در صورت رد)" class="flex-1 rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-xs outline-none" />
+                      <button data-action="adm-pay-reject" data-id="${p.id}" class="rounded-xl bg-rose-500/25 px-4 py-2 text-xs font-extrabold text-rose-200">رد رسید</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    } else if (state.adminTab === "about_cms") {
+      body = `
+        <div class="glass-card rounded-3xl p-5 flex flex-col gap-4">
+          <h3 class="flex items-center gap-2 text-lg font-extrabold text-amber-200"><i data-lucide="file-video" class="h-5 w-5"></i> مدیریت کامل بخش «درباره ما» (متن، تصویر و ویدیو)</h3>
+          <div>
+            <p class="mb-1.5 text-xs text-white/60">متن معرفی هیئت و اعتکاف</p>
+            <textarea id="cms-about-text" rows="4" placeholder="متن کامل معرفی هیئت…" class="${inputCls}">${esc(db.settings.about_text)}</textarea>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <p class="mb-1.5 text-xs text-white/60">معرفی عوامل و کادر اجرایی</p>
+              <textarea id="cms-about-staff" rows="3" placeholder="نام مسئولین، مربیان و عوامل…" class="${inputCls}">${esc(db.settings.about_staff)}</textarea>
+            </div>
+            <div>
+              <p class="mb-1.5 text-xs text-white/60">راه‌های ارتباطی و آدرس</p>
+              <textarea id="cms-about-contact" rows="3" placeholder="شماره تماس، آدرس مسجد، آیدی کانال…" class="${inputCls}">${esc(db.settings.about_contact)}</textarea>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+            <p class="mb-2 text-sm font-bold text-emerald-200">تصویر بخش درباره ما</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-2.5 text-xs font-extrabold text-emerald-200">
+                <i data-lucide="upload" class="h-4 w-4"></i> آپلود تصویر از دستگاه
+                <input id="cms-about-img-file" type="file" accept="image/*" class="hidden" />
+              </label>
+              <input id="cms-about-img-url" value="${esc(db.settings.about_image && !db.settings.about_image.startsWith("data:") ? db.settings.about_image : "")}" placeholder="یا لینک مستقیم تصویر (https://...)" dir="ltr" class="${inputCls} flex-1" />
+              ${db.settings.about_image ? `<button data-action="cms-clear-about-img" class="rounded-xl bg-rose-500/20 px-3 py-2 text-xs text-rose-300">حذف تصویر</button>` : ""}
+            </div>
+            ${db.settings.about_image ? `<img src="${esc(db.settings.about_image)}" alt="پیش‌نمایش تصویر" class="mt-3 max-h-48 rounded-2xl border border-white/10 object-cover" />` : ""}
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/25 p-4">
+            <p class="mb-2 text-sm font-bold text-sky-200">ویدیو بخش درباره ما</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="flex cursor-pointer items-center gap-2 rounded-xl bg-sky-500/20 px-4 py-2.5 text-xs font-extrabold text-sky-200">
+                <i data-lucide="video" class="h-4 w-4"></i> آپلود ویدیو کوتاه (زیر ۵ مگابایت)
+                <input id="cms-about-vid-file" type="file" accept="video/*" class="hidden" />
+              </label>
+              <input id="cms-about-vid-url" value="${esc(db.settings.about_video && !db.settings.about_video.startsWith("data:") ? db.settings.about_video : "")}" placeholder="یا لینک ویدیو (MP4 یا آپارات/تلگرام)" dir="ltr" class="${inputCls} flex-1" />
+              ${db.settings.about_video ? `<button data-action="cms-clear-about-vid" class="rounded-xl bg-rose-500/20 px-3 py-2 text-xs text-rose-300">حذف ویدیو</button>` : ""}
+            </div>
+            ${db.settings.about_video && (db.settings.about_video.startsWith("data:video") || /\.(mp4|webm|ogg)(\?|$)/i.test(db.settings.about_video)) ? `<video controls src="${esc(db.settings.about_video)}" class="mt-3 max-h-56 w-full rounded-2xl border border-white/10"></video>` : ""}
+          </div>
+
+          <button data-action="cms-save-about" class="rounded-2xl bg-amber-500 py-3.5 text-sm font-extrabold text-emerald-950">ذخیره تغییرات «درباره ما»</button>
+        </div>
+      `;
+    } else if (state.adminTab === "content") {
+      body = `
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5">
+            <h3 class="font-extrabold text-sky-200">انتشار اعلان / خبر سراسری</h3>
+            <input id="ann-title" value="${esc(state.annTitle)}" placeholder="عنوان اعلان" class="${inputCls}" />
+            <textarea id="ann-body" rows="3" placeholder="متن اعلان…" class="${inputCls}">${esc(state.annBody)}</textarea>
+            <button data-action="admin-send-ann" class="rounded-2xl bg-sky-500 py-2.5 text-sm font-extrabold text-white">انتشار سراسری</button>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5">
+            <h3 class="font-extrabold text-amber-200">افزودن رویداد به «برنامه اعتکاف»</h3>
+            <input id="ev-title" value="${esc(state.evTitle)}" placeholder="عنوان برنامه (مثلاً مناجات سحر)" class="${inputCls}" />
+            <input id="ev-date" value="${esc(state.evDate)}" placeholder="تاریخ و ساعت (مثلاً شب دوم — ساعت ۲۳:۰۰)" class="${inputCls}" />
+            <textarea id="ev-desc" rows="2" placeholder="توضیحات رویداد…" class="${inputCls}">${esc(state.evDesc)}</textarea>
+            <button data-action="adm-add-event" class="rounded-2xl bg-amber-500 py-2.5 text-sm font-extrabold text-emerald-950">ثبت رویداد</button>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5">
+            <h3 class="font-extrabold text-emerald-200">ساخت مأموریت فردی جدید</h3>
+            <input id="mf-title" value="${esc(state.missionForm.title)}" placeholder="عنوان مأموریت" class="${inputCls}" />
+            <textarea id="mf-desc" rows="2" placeholder="توضیحات" class="${inputCls}">${esc(state.missionForm.description)}</textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="mf-pts" value="${esc(state.missionForm.rewardPoints)}" placeholder="امتیاز" inputmode="numeric" class="${inputCls}" />
+              <input id="mf-tok" value="${esc(state.missionForm.rewardTokens)}" placeholder="توکن" inputmode="numeric" class="${inputCls}" />
+              <select id="mf-type" class="${inputCls} bg-[#120d18]">
+                <option value="one_time" ${state.missionForm.missionType === "one_time" ? "selected" : ""}>یک‌بارمصرف</option>
+                <option value="progress" ${state.missionForm.missionType === "progress" ? "selected" : ""}>نوار پیشرفت</option>
+                <option value="daily" ${state.missionForm.missionType === "daily" ? "selected" : ""}>روزانه</option>
+              </select>
+              <input id="mf-target" value="${esc(state.missionForm.target)}" placeholder="هدف عددی" inputmode="numeric" class="${inputCls}" />
+            </div>
+            <button data-action="adm-add-mission" class="rounded-2xl bg-emerald-500 py-2.5 text-sm font-extrabold text-emerald-950">ساخت مأموریت</button>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5">
+            <h3 class="font-extrabold text-amber-200">افزودن آیتم فروشگاه</h3>
+            <input id="if-name" value="${esc(state.itemForm.name)}" placeholder="نام آیتم (مثلاً کلاه نقره‌ای)" class="${inputCls}" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="if-cat" class="${inputCls} bg-[#120d18]">
+                <option value="hair" ${state.itemForm.category === "hair" ? "selected" : ""}>مدل مو / پوشش</option>
+                <option value="outfit" ${state.itemForm.category === "outfit" ? "selected" : ""}>لباس</option>
+                <option value="accessory" ${state.itemForm.category === "accessory" ? "selected" : ""}>اکسسوری</option>
+                <option value="banner" ${state.itemForm.category === "banner" ? "selected" : ""}>بنر پروفایل</option>
+                <option value="frame" ${state.itemForm.category === "frame" ? "selected" : ""}>قاب پروفایل</option>
+              </select>
+              <input id="if-price" value="${esc(state.itemForm.price)}" placeholder="قیمت (توکن)" inputmode="numeric" class="${inputCls}" />
+            </div>
+            <input id="if-key" value="${esc(state.itemForm.configKey)}" placeholder="کلید استایل (مثلاً neon یا gold)" dir="ltr" class="${inputCls}" />
+            <button data-action="adm-add-item" class="rounded-2xl bg-amber-500 py-2.5 text-sm font-extrabold text-emerald-950">افزودن به فروشگاه</button>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-2.5">
+            <h3 class="font-extrabold text-violet-200">فرم نظرسنجی و قفل اجباری</h3>
+            <input id="sv-title" value="${esc(state.surveyTitle)}" placeholder="عنوان نظرسنجی" class="${inputCls}" />
+            ${state.surveyQs.map((q, i) => `
+              <div class="rounded-xl border border-white/10 p-2 flex flex-col gap-1.5">
+                <input data-sv-q="${i}" value="${esc(q.q)}" placeholder="سوال ${i + 1}" class="${inputCls}" />
+                <input data-sv-o="${i}" value="${esc(q.options)}" placeholder="گزینه‌ها با کاما: عالی, خوب, متوسط" class="${inputCls}" />
+              </div>
+            `).join("")}
+            <div class="flex gap-2">
+              <button data-action="sv-add-q" class="rounded-xl border border-white/15 px-3 py-2 text-xs text-white/75">+ سوال</button>
+              <button data-action="admin-create-sv" class="flex-1 rounded-xl bg-violet-500 py-2 text-xs font-extrabold text-white">انتشار و قفل اجباری</button>
+            </div>
+            ${db.surveys.map((s) => `
+              <div class="flex items-center justify-between rounded-xl bg-black/30 px-3 py-2 text-xs">
+                <span>${esc(s.title)} (${(s.completedBy || []).length} پاسخ)</span>
+                <button data-action="admin-toggle-sv" data-id="${s.id}" class="rounded-lg px-2.5 py-1 font-bold ${s.isActive ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/50"}">${s.isActive ? "قفل فعال" : "غیرفعال"}</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (state.adminTab === "quantum") {
+      body = `
+        <div class="glass-card rounded-3xl p-5 flex flex-col gap-3">
+          <h3 class="font-extrabold text-amber-200">مدیریت کدهای ۵ کاراکتری کوانتوم (متن به کد)</h3>
+          <textarea id="q-new-text" rows="3" placeholder="متن پنهان برای رمزگذاری…" class="${inputCls}">${esc(state.qNewText)}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="q-new-mode" class="${inputCls} bg-[#120d18]">
+              <option value="permanent" ${state.qNewMode === "permanent" ? "selected" : ""}>دائمی</option>
+              <option value="one_time" ${state.qNewMode === "one_time" ? "selected" : ""}>یک‌بارمصرف</option>
+              <option value="limited" ${state.qNewMode === "limited" ? "selected" : ""}>محدود با تعداد استفاده</option>
+            </select>
+            <input id="q-new-max" value="${esc(state.qNewMax)}" placeholder="حداکثر استفاده" inputmode="numeric" class="${inputCls}" />
+          </div>
+          <button data-action="q-create" class="rounded-2xl bg-amber-500 py-3 text-sm font-extrabold text-emerald-950">تولید کد ۵ کاراکتری</button>
+          ${state.qCreatedCode ? `<div class="rounded-2xl border border-dashed border-amber-400/50 bg-amber-500/10 p-3 text-center"><p class="text-xs text-amber-200/70">کد تولیدشده:</p><p class="text-2xl font-black tracking-[0.4em] text-amber-200" dir="ltr">${esc(state.qCreatedCode)}</p></div>` : ""}
+          <div class="mt-2 flex flex-col gap-2">
+            ${db.quantumCodes.map((c) => `
+              <div class="flex items-center justify-between gap-2 rounded-2xl bg-black/30 px-3 py-2.5 text-xs">
+                <div class="min-w-0">
+                  <p class="font-black tracking-widest text-amber-300" dir="ltr">${esc(c.code)} <span class="text-white/45">(${c.uses || 0} بار)</span></p>
+                  <p class="truncate text-white/70">${esc(c.text)}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button data-action="copy-text" data-text="${esc(c.code)}" class="rounded-lg border border-white/15 px-2.5 py-1 text-amber-200">کپی</button>
+                  <button data-action="adm-del-quantum" data-id="${c.id}" class="rounded-lg bg-rose-500/20 px-2.5 py-1 text-rose-300">حذف</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else if (state.adminTab === "branding") {
+      body = `
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+            <h3 class="font-extrabold text-amber-200">لوگوی هیئت، روتر و هویت بصری</h3>
+            <div class="flex items-center gap-4">
+              ${renderLogo(68)}
+              <div class="flex flex-1 flex-col gap-2">
+                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-amber-500 px-4 py-2.5 text-xs font-extrabold text-emerald-950">
+                  <i data-lucide="upload" class="h-4 w-4"></i> آپلود فایل لوگو
+                  <input id="adm-logo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                ${db.settings.logo_image ? `<button data-action="adm-clear-logo" class="rounded-xl bg-rose-500/20 py-1.5 text-xs text-rose-300">حذف لوگو</button>` : ""}
+              </div>
+            </div>
+            <input id="adm-logo-url" value="${esc(db.settings.logo_image && !db.settings.logo_image.startsWith("data:") ? db.settings.logo_image : "")}" placeholder="یا لینک مستقیم تصویر لوگو (https://...)" dir="ltr" class="${inputCls}" />
+            <input id="adm-logo" value="${esc(db.settings.logo_text)}" placeholder="نام اپلیکیشن / هیئت" class="${inputCls}" />
+            <input id="adm-channel" value="${esc(db.settings.channel_link)}" placeholder="لینک کانال اطلاع‌رسانی" dir="ltr" class="${inputCls}" />
+            <input id="adm-ppl" value="${esc(db.settings.points_per_level)}" placeholder="امتیاز لازم برای هر سطح (مثلاً 100)" inputmode="numeric" class="${inputCls}" />
+            <button data-action="adm-toggle-router-logo" class="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-2.5 text-xs font-bold">
+              <span>نمایش لوگو در دکمه وسط نوار پایین (روتر)</span>
+              <span class="rounded-lg px-2 py-1 ${db.settings.router_logo_enabled ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/50"}">${db.settings.router_logo_enabled ? "فعال" : "غیرفعال"}</span>
+            </button>
+            <button data-action="adm-toggle-msg" class="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-2.5 text-xs font-bold">
+              <span>سیستم پیام‌رسانی دانش‌آموزان و مربیان</span>
+              <span class="rounded-lg px-2 py-1 ${db.settings.messaging_enabled ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/50"}">${db.settings.messaging_enabled ? "فعال" : "غیرفعال"}</span>
+            </button>
+            <button data-action="adm-save-branding" class="rounded-2xl bg-amber-500 py-3 text-sm font-extrabold text-emerald-950">ذخیره هویت بصری</button>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+            <h3 class="font-extrabold text-emerald-200">کنترل لوگو موشن شروع</h3>
+            <button data-action="adm-toggle-splash" class="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-2.5 text-xs font-bold">
+              <span>فعال‌بودن لوگو موشن شروع</span>
+              <span class="rounded-lg px-2 py-1 ${db.settings.splash_enabled ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10 text-white/50"}">${db.settings.splash_enabled ? "فعال" : "غیرفعال"}</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="adm-sp-anim" class="${inputCls} bg-[#120d18]">
+                <option value="zoom" ${db.settings.splash_animation === "zoom" ? "selected" : ""}>زوم و چرخش</option>
+                <option value="fade" ${db.settings.splash_animation === "fade" ? "selected" : ""}>محو نرم</option>
+                <option value="pulse" ${db.settings.splash_animation === "pulse" ? "selected" : ""}>ضربان طلایی</option>
+                <option value="float" ${db.settings.splash_animation === "float" ? "selected" : ""}>شناور</option>
+                <option value="none" ${db.settings.splash_animation === "none" ? "selected" : ""}>ثابت</option>
+              </select>
+              <select id="adm-sp-dur" class="${inputCls} bg-[#120d18]">
+                <option value="1000" ${Number(db.settings.splash_duration) === 1000 ? "selected" : ""}>۱ ثانیه</option>
+                <option value="1800" ${Number(db.settings.splash_duration) === 1800 ? "selected" : ""}>۱.۸ ثانیه</option>
+                <option value="2500" ${Number(db.settings.splash_duration) === 2500 ? "selected" : ""}>۲.۵ ثانیه</option>
+                <option value="3500" ${Number(db.settings.splash_duration) === 3500 ? "selected" : ""}>۳.۵ ثانیه</option>
+              </select>
+            </div>
+            <input id="adm-sp-sub" value="${esc(db.settings.splash_subtitle)}" placeholder="زیرنویس صفحه شروع" class="${inputCls}" />
+            <label class="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 py-2.5 text-xs font-extrabold text-emerald-200">
+              <i data-lucide="upload" class="h-4 w-4"></i> آپلود تصویر/GIF اختصاصی لوگو موشن
+              <input id="adm-splash-file" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div class="flex gap-2">
+              <button data-action="adm-save-splash" class="flex-1 rounded-2xl bg-emerald-500 py-3 text-sm font-extrabold text-emerald-950">ذخیره</button>
+              <button data-action="adm-preview-splash" class="rounded-2xl border border-amber-400/40 px-4 py-3 text-sm font-extrabold text-amber-300">پیش‌نمایش</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+            <h3 class="font-extrabold text-emerald-200">پشتیبان‌گیری و بازیابی (Backup & Restore)</h3>
+            <p class="text-xs text-white/55">همه کاربران، گروه‌ها، تراکنش‌های مالی، امتیازها، مأموریت‌ها و تنظیمات در یک فایل JSON ذخیره می‌شوند.</p>
+            <button data-action="adm-download-backup" class="flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-3 text-sm font-extrabold text-emerald-950"><i data-lucide="download" class="h-4 w-4"></i> دانلود نسخه پشتیبان (JSON)</button>
+            <label class="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-sky-400/40 bg-sky-500/15 py-3 text-sm font-extrabold text-sky-200">
+              <i data-lucide="upload" class="h-4 w-4"></i> بازیابی اطلاعات از فایل پشتیبان
+              <input id="adm-restore-file" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <div class="glass-card rounded-3xl border-rose-500/30 p-4 flex flex-col gap-3">
+            <h3 class="font-extrabold text-rose-300">مدیریت دوره اعتکاف و بازنشانی امن</h3>
+            <p class="text-xs text-white/55">قبل از بازنشانی، حتماً نسخه پشتیبان دانلود کنید. بازنشانی دوره، سوابق مالی را حفظ کرده و امتیازها و مأموریت‌ها را صفر می‌کند.</p>
+            <button data-action="adm-reset-period" class="rounded-2xl bg-amber-500/20 py-3 text-sm font-extrabold text-amber-200">شروع دوره جدید (صفر کردن امتیازها و حفظ مالی)</button>
+            <button data-action="ask-reset-db" class="rounded-2xl bg-rose-500/20 py-3 text-sm font-extrabold text-rose-300">بازنشانی کامل کارخانه‌ای (حذف همه داده‌ها)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="admin-bg min-h-screen w-full">
+        <header class="sticky top-0 z-40 border-b border-rose-500/20 bg-[#09070c]/90 backdrop-blur">
+          <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+              ${renderLogo(38)}
+              <div>
+                <h1 class="text-sm font-black text-rose-200 sm:text-base">مرکز فرماندهی مدیر کل — ${esc(db.settings.logo_text)}</h1>
+                <p class="text-[11px] text-white/45">${esc(db.periodName)} • دسترسی کامل CMS</p>
+              </div>
+            </div>
+            <button data-action="logout" class="flex items-center gap-1.5 rounded-xl bg-rose-500/20 px-3.5 py-2 text-xs font-extrabold text-rose-200"><i data-lucide="log-out" class="h-4 w-4"></i> خروج</button>
+          </div>
+        </header>
+        <div class="mx-auto max-w-5xl px-4 py-5">
+          <div class="thin-scroll mb-5 flex gap-2 overflow-x-auto pb-1">
+            ${TABS.map((t) => `
+              <button data-action="admin-tab" data-tab="${t.key}" class="flex shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-extrabold transition ${state.adminTab === t.key ? "border-rose-400 bg-rose-500/25 text-rose-100 shadow-lg" : "border-white/10 bg-white/5 text-white/60 hover:text-white"}">
+                <i data-lucide="${t.icon}" class="h-4 w-4"></i> ${t.label}
+              </button>
+            `).join("")}
+          </div>
+          <div class="fade-up">${body}</div>
+        </div>
+        ${renderConfirmModal()}
+      </div>
+    `;
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // 3) DEDICATED COACH DASHBOARD (COMPLETELY SEPARATE SHELL)
+  // ═══════════════════════════════════════════════════════════════
+  function renderCoachShell(coach) {
+    const inputCls = "w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-sm outline-none focus:border-cyan-400/70 placeholder:text-white/30";
+    const myGroups = db.groups.filter((g) => g.coachId === coach.id);
+    const TABS = [
+      { key: "members", label: "گروه و امتیازدهی", icon: "users" },
+      { key: "chat", label: "چت گروهی", icon: "message-circle" },
+      { key: "announcements", label: "اطلاعیه‌ها", icon: "megaphone" }
+    ];
+
+    let body = "";
+    if (state.coachTab === "members") {
+      body = `
+        <div class="flex flex-col gap-5">
+          <div class="glass-card rounded-3xl p-4">
+            <h2 class="mb-2 font-extrabold text-cyan-200">ساخت گروه جدید</h2>
+            <input id="coach-gname" value="${esc(state.coachGroupName)}" placeholder="نام گروه" class="${inputCls}" />
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${GROUP_AVATARS.map((a) => `<button data-action="coach-avatar" data-val="${a}" class="flex h-10 w-10 items-center justify-center rounded-xl border text-lg ${state.coachGroupAvatar === a ? "border-cyan-400 bg-cyan-500/20" : "border-white/10 bg-white/5"}">${a}</button>`).join("")}
+            </div>
+            <button data-action="coach-create-group" class="mt-3 w-full rounded-2xl bg-cyan-500 py-3 text-sm font-extrabold text-slate-950">ایجاد گروه</button>
+          </div>
+
+          ${myGroups.length === 0 ? `<p class="py-8 text-center text-sm text-white/45">هنوز گروهی برای شما ساخته نشده است.</p>` : myGroups.map((g) => {
+            const members = (g.memberIds || []).map((id) => db.users.find((u) => u.id === id)).filter(Boolean);
+            return `
+              <div class="glass-card rounded-3xl p-4">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-2xl">${esc(g.avatar)}</span>
+                    <div><h3 class="font-extrabold">${esc(g.name)}</h3><p class="text-xs text-white/50">${members.length} عضو</p></div>
+                  </div>
+                  <span class="rounded-2xl bg-amber-500/15 px-3.5 py-1.5 text-sm font-black text-amber-300">★ ${g.points || 0} امتیاز گروهی</span>
+                </div>
+
+                <div class="mb-4 rounded-2xl border border-amber-400/20 bg-amber-500/5 p-3">
+                  <p class="mb-2 text-xs font-bold text-amber-200">اعطا / تغییر امتیاز گروهی مستقل</p>
+                  <div class="flex gap-2">
+                    <input data-cgpts="${g.id}" value="${esc(state.coachGroupPtsDelta[g.id] || "")}" placeholder="مقدار (مثلاً 25 یا -10)" class="${inputCls}" />
+                    <button data-action="coach-apply-gpts" data-gid="${g.id}" class="shrink-0 rounded-2xl bg-amber-500 px-4 text-xs font-extrabold text-emerald-950">ثبت امتیاز گروه</button>
+                  </div>
+                </div>
+
+                <div class="flex gap-2">
+                  <input data-coach-code="${g.id}" value="${esc(state.coachMemberCodes[g.id] || "")}" placeholder="کد ۵ کاراکتری دانش‌آموز برای عضویت" maxlength="10" dir="ltr" class="${inputCls} text-center tracking-widest uppercase" />
+                  <button data-action="coach-add-member" data-gid="${g.id}" class="shrink-0 rounded-2xl bg-emerald-500 px-4 text-xs font-extrabold text-emerald-950">افزودن عضو</button>
+                </div>
+
+                <div class="mt-3 flex flex-col gap-2.5">
+                  ${members.map((m) => `
+                    <div class="rounded-2xl border border-white/10 bg-black/30 p-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          ${renderAvatar(m.avatarConfig, 40)}
+                          <div>
+                            <p class="text-sm font-extrabold">${esc(m.firstName)} ${esc(m.lastName)}</p>
+                            <p class="text-[11px] text-white/50">سطح ${getLevel(m.points)} • ★ ${m.points} امتیاز • 🪙 ${m.tokens} توکن</p>
+                          </div>
+                        </div>
+                        <button data-action="coach-rem-member" data-gid="${g.id}" data-mid="${m.id}" class="text-xs text-rose-300">حذف از گروه</button>
+                      </div>
+                      <div class="mt-2.5 flex flex-wrap gap-2">
+                        <input data-cpts="${m.id}" value="${esc(state.coachPtsInputs[m.id] || "")}" placeholder="امتیاز (+/-)" class="w-28 rounded-xl border border-white/15 bg-black/40 px-2.5 py-1.5 text-center text-xs outline-none" />
+                        <input data-ctok="${m.id}" value="${esc(state.coachTokInputs[m.id] || "")}" placeholder="توکن (+/-)" class="w-28 rounded-xl border border-white/15 bg-black/40 px-2.5 py-1.5 text-center text-xs outline-none" />
+                        <button data-action="coach-give-rewards" data-mid="${m.id}" class="flex-1 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-emerald-950">ثبت امتیاز و توکن</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                  ${members.length === 0 ? `<p class="py-3 text-center text-xs text-white/40">هنوز دانش‌آموزی عضو این گروه نیست</p>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else if (state.coachTab === "chat") {
+      const g = myGroups[0];
+      const msgs = g ? db.messages.filter((m) => m.type === "group" && m.groupId === g.id) : [];
+      body = !g ? `<p class="py-10 text-center text-sm text-white/45">ابتدا یک گروه بسازید تا چت گروهی فعال شود.</p>` : `
+        <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+          <h3 class="font-extrabold text-emerald-200">چت گروه ${esc(g.avatar)} ${esc(g.name)}</h3>
+          <div class="thin-scroll h-72 overflow-y-auto flex flex-col gap-2 rounded-2xl bg-black/30 p-3">
+            ${msgs.length === 0 ? `<p class="py-10 text-center text-xs text-white/40">هنوز پیامی ارسال نشده است</p>` : msgs.map((m) => {
+              const sender = db.users.find((u) => u.id === m.fromId);
+              const mine = m.fromId === coach.id;
+              return `<div class="max-w-[82%] rounded-2xl px-3.5 py-2 text-xs ${mine ? "self-start bg-cyan-500/20 text-cyan-100" : "self-end bg-white/10 text-white/85"}"><p class="mb-0.5 text-[10px] font-bold opacity-60">${sender ? esc(sender.firstName) : ""}</p><p>${esc(m.text)}</p></div>`;
+            }).join("")}
+          </div>
+          <div class="flex gap-2">
+            <input id="chat-input" value="${esc(state.chatInput)}" placeholder="پیام به اعضای گروه…" class="${inputCls}" />
+            <button data-action="send-group-msg" data-gid="${g.id}" class="shrink-0 rounded-2xl bg-cyan-500 px-5 text-xs font-extrabold text-slate-950">ارسال</button>
+          </div>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="flex flex-col gap-3">
+          ${db.announcements.length === 0 ? `<p class="py-10 text-center text-sm text-white/45">اطلاعیه‌ای از طرف مدیر ثبت نشده است.</p>` : db.announcements.map((a) => `
+            <div class="glass-card rounded-3xl p-4">
+              <p class="font-extrabold text-sky-200">${esc(a.title)}</p>
+              <p class="mt-1 text-sm leading-7 text-white/75">${esc(a.body)}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="coach-bg min-h-screen w-full">
+        <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#050e0c]/90 backdrop-blur">
+          <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+              ${renderLogo(36)}
+              <div>
+                <h1 class="text-sm font-black text-cyan-200">پنل اختصاصی مربی — ${esc(coach.firstName)} ${esc(coach.lastName)}</h1>
+                <p class="text-[11px] text-white/45">مدیریت مستقل گروه و دانش‌آموزان</p>
+              </div>
+            </div>
+            <button data-action="logout" class="flex items-center gap-1.5 rounded-xl bg-rose-500/20 px-3 py-2 text-xs font-extrabold text-rose-200"><i data-lucide="log-out" class="h-4 w-4"></i> خروج</button>
+          </div>
+        </header>
+        <div class="mx-auto max-w-3xl px-4 py-5">
+          <div class="mb-4 flex gap-2">
+            ${TABS.map((t) => `<button data-action="coach-tab" data-tab="${t.key}" class="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border py-2.5 text-xs font-extrabold ${state.coachTab === t.key ? "border-cyan-400 bg-cyan-500/20 text-cyan-100" : "border-white/10 bg-white/5 text-white/60"}"><i data-lucide="${t.icon}" class="h-4 w-4"></i> ${t.label}</button>`).join("")}
+          </div>
+          <div class="fade-up">${body}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ═══════════════════════════════════════════════════════════════
+  // 4) STUDENT GAMING SHELL (ZERO ADMIN/COACH LINKS)
+  // ═══════════════════════════════════════════════════════════════
+  function renderStudentShell(user) {
+    if (user.isBanned) {
+      return `<div class="gaming-bg flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center"><h1 class="text-2xl font-black text-rose-300">حساب شما مسدود شده است</h1><button data-action="logout" class="rounded-2xl border border-white/15 px-6 py-3 text-white/75">خروج</button></div>`;
+    }
+    const activeSv = db.surveys.find((s) => s.isActive && !(s.completedBy || []).includes(user.id));
+    if (activeSv) {
+      if (state.surveyAnswers.length !== activeSv.questions.length) state.surveyAnswers = activeSv.questions.map(() => "");
+      return `
+        <div class="gaming-bg mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-8">
+          <h1 class="text-center text-xl font-black text-amber-200">${esc(activeSv.title)}</h1>
+          <p class="mt-1 text-center text-xs text-white/60">تکمیل این فرم برای ادامه استفاده از برنامه الزامی است.</p>
+          <div class="mt-6 flex flex-col gap-4">
+            ${activeSv.questions.map((q, i) => `
+              <div class="glass-card rounded-3xl p-4">
+                <p class="mb-3 font-bold">${i + 1}. ${esc(q.q)}</p>
+                <div class="flex flex-wrap gap-2">
+                  ${q.options.map((o) => `<button data-action="sv-pick" data-qi="${i}" data-val="${esc(o)}" class="rounded-xl border px-3 py-2 text-sm ${state.surveyAnswers[i] === o ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">${esc(o)}</button>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <button data-action="sv-submit" data-id="${activeSv.id}" class="mt-6 rounded-2xl bg-amber-500 py-4 font-extrabold text-emerald-950">ثبت نظرسنجی</button>
+          <button data-action="logout" class="mt-3 text-center text-xs text-rose-300">خروج از حساب</button>
+        </div>
+      `;
+    }
+
+    const unread = db.notifications.filter((n) => n.userId === user.id && !n.isRead).length;
+    // Master prompt bottom nav order: رتبه‌بندی، مأموریت، خانه (وسط)، بازی‌ها، عبادت
+    const NAV = [
+      { route: "leaderboard", label: "رتبه‌بندی", icon: "trophy" },
+      { route: "missions", label: "مأموریت", icon: "target" },
+      { route: "home", label: "خانه", icon: "home", center: true },
+      { route: "games", label: "بازی‌ها", icon: "gamepad-2" },
+      { route: "worship", label: "عبادت", icon: "book-open" }
+    ];
+    const drawerLinks = [
+      { route: "profile", label: "پروفایل و کاراکتر سه‌بعدی", icon: "user" },
+      { route: "search", label: "جست‌وجوی کاربران", icon: "search" },
+      { route: "shop", label: "فروشگاه", icon: "shopping-bag" },
+      { route: "payments", label: "پرداخت‌ها (آنلاین / کارت‌به‌کارت)", icon: "credit-card" },
+      { route: "events", label: "برنامه اعتکاف و رویدادها", icon: "calendar" },
+      { route: "chat", label: "پیام‌رسانی گروهی", icon: "message-circle" },
+      { route: "quantum", label: "کوانتوم", icon: "qr-code" },
+      { route: "stopwatch", label: "کرنومتر", icon: "timer" },
+      { route: "about", label: "درباره ما", icon: "info" },
+      { route: "settings", label: "تنظیمات", icon: "settings" }
+    ];
+
+    let content = "";
+    if (state.route === "home") content = renderStudentHome(user);
+    else if (state.route === "worship") content = renderWorship(user);
+    else if (state.route === "games") content = renderGames();
+    else if (state.route === "missions") content = renderMissions(user);
+    else if (state.route === "leaderboard") content = renderLeaderboard(user);
+    else if (state.route === "shop") content = renderShop(user);
+    else if (state.route === "quantum") content = renderQuantumStudent();
+    else if (state.route === "profile") content = renderProfile(user, true);
+    else if (state.route === "profile_other") {
+      const o = db.users.find((u) => u.id === state.profileViewId && u.role === "student") || user;
+      content = renderProfile(o, o.id === user.id);
+    }
+    else if (state.route === "notifications") content = renderNotifications(user);
+    else if (state.route === "search") content = renderSearch();
+    else if (state.route === "about") content = renderAbout();
+    else if (state.route === "events") content = renderEvents();
+    else if (state.route === "payments") content = renderPaymentsStudent(user);
+    else if (state.route === "chat") content = renderChatStudent(user);
+    else if (state.route === "stopwatch") content = renderStopwatch();
+    else if (state.route === "settings") content = renderSettingsStudent(user);
+    else content = renderStudentHome(user);
+
+    return `
+      <div class="gaming-bg min-h-screen w-full">
+        <div class="mx-auto flex min-h-screen w-full max-w-md flex-col">
+          <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050b0a]/90 backdrop-blur">
+            <div class="flex items-center justify-between px-4 py-3">
+              <div class="flex items-center gap-2">
+                <button data-action="open-drawer" class="rounded-xl border border-white/10 p-2 text-white/80"><i data-lucide="menu" class="h-5 w-5"></i></button>
+                <button data-nav="shop" class="rounded-xl border border-white/10 p-2 text-amber-300"><i data-lucide="shopping-bag" class="h-5 w-5"></i></button>
+              </div>
+              <button data-nav="home" class="flex items-center gap-2">${renderLogo(34)}<span class="text-sm font-black text-amber-100">${esc(db.settings.logo_text)}</span></button>
+              <button data-nav="notifications" class="relative rounded-xl border border-white/10 p-2 text-white/80">
+                <i data-lucide="bell" class="h-5 w-5"></i>
+                ${unread > 0 ? `<span class="absolute -left-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">${unread}</span>` : ""}
+              </button>
+            </div>
+          </header>
+
+          <main class="flex-1 px-4 pb-32 pt-4">${content}</main>
+
+          <nav class="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-white/10 bg-[#071310]/95 backdrop-blur">
+            <div class="flex items-end justify-around px-2 pb-3 pt-2">
+              ${NAV.map((item) => {
+                const active = state.route === item.route;
+                if (item.center) {
+                  const useLogo = db.settings.router_logo_enabled;
+                  return `
+                    <button data-nav="${item.route}" class="flex flex-col items-center gap-1">
+                      <span class="pulse-glow -mt-7 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-4 border-[#071310] ${useLogo ? "bg-[#0b1f1a]" : "bg-amber-400 text-emerald-950"}">
+                        ${useLogo ? renderLogo(46) : `<i data-lucide="home" class="h-6 w-6"></i>`}
+                      </span>
+                      <span class="text-[11px] font-bold ${active ? "text-amber-300" : "text-white/60"}">${item.label}</span>
+                    </button>
+                  `;
+                }
+                return `<button data-nav="${item.route}" class="flex flex-col items-center gap-1 px-2 py-1"><i data-lucide="${item.icon}" class="h-6 w-6 ${active ? "text-amber-300" : "text-white/55"}"></i><span class="text-[11px] font-bold ${active ? "text-amber-300" : "text-white/55"}">${item.label}</span></button>`;
+              }).join("")}
+            </div>
+          </nav>
+
+          ${state.drawerOpen ? `
+            <div class="fixed inset-0 z-50 flex">
+              <aside class="fade-up flex w-72 flex-col border-l border-white/10 bg-[#081713] p-5 overflow-y-auto">
+                <div class="mb-5 flex items-center justify-between">
+                  <div class="flex items-center gap-2">${renderLogo(32)}<span class="font-black text-amber-100">${esc(db.settings.logo_text)}</span></div>
+                  <button data-action="close-drawer" class="rounded-lg border border-white/10 p-1.5 text-white/70"><i data-lucide="x" class="h-4 w-4"></i></button>
+                </div>
+                <div class="mb-4 rounded-2xl bg-white/5 p-3 text-center">
+                  <p class="text-sm font-bold">${esc(user.firstName)} ${esc(user.lastName)}</p>
+                  <p class="text-xs text-white/50">سطح ${getLevel(user.points)} • ${user.points} امتیاز • ${user.tokens} توکن</p>
+                </div>
+                <div class="flex flex-col gap-1">
+                  ${drawerLinks.map((l) => `<button data-nav="${l.route}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-right text-xs font-bold text-white/80 hover:bg-white/5"><i data-lucide="${l.icon}" class="h-4 w-4 text-amber-300/80"></i> ${l.label}</button>`).join("")}
+                </div>
+                <button data-action="logout" class="mt-auto flex items-center gap-3 rounded-2xl bg-rose-500/10 px-3 py-3 text-sm font-bold text-rose-300"><i data-lucide="log-out" class="h-4 w-4"></i> خروج از حساب</button>
+              </aside>
+              <div data-action="close-drawer" class="flex-1 bg-black/65 backdrop-blur-sm"></div>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStudentHome(user) {
+    const students = getStudentsSorted();
+    const groups = getGroupsSorted();
+    const myRank = students.findIndex((s) => s.id === user.id) + 1;
+    const latestAnn = db.announcements[0];
+    return `
+      <div class="flex flex-col gap-5">
+        <div class="glass-card card-3d fade-up rounded-3xl border-amber-400/25 p-4">
+          <div class="flex items-center gap-3.5">
+            <button data-nav="profile" class="shrink-0">${renderAvatar(user.avatarConfig, 72)}</button>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs text-emerald-300/80">سطح ${getLevel(user.points)} ${myRank ? `• رتبه ${myRank}` : ""}</p>
+              <h1 class="truncate text-lg font-black">${esc(user.firstName)} ${esc(user.lastName)}</h1>
+              <p class="text-xs text-white/50" dir="ltr">@${esc(user.username)}</p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="rounded-xl bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-300">★ ${user.points}</span>
+              <span class="rounded-xl bg-sky-500/15 px-3 py-1 text-xs font-extrabold text-sky-300">🪙 ${user.tokens}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <button data-nav="missions" class="glass-card card-3d flex flex-col items-center gap-2 rounded-3xl p-4"><i data-lucide="target" class="h-6 w-6 text-emerald-300"></i><span class="text-xs font-bold">مأموریت‌ها</span></button>
+          <button data-nav="games" class="glass-card card-3d flex flex-col items-center gap-2 rounded-3xl p-4"><i data-lucide="gamepad-2" class="h-6 w-6 text-violet-300"></i><span class="text-xs font-bold">بازی‌ها</span></button>
+          <button data-nav="payments" class="glass-card card-3d flex flex-col items-center gap-2 rounded-3xl p-4"><i data-lucide="credit-card" class="h-6 w-6 text-sky-300"></i><span class="text-xs font-bold">پرداخت‌ها</span></button>
+        </div>
+
+        ${latestAnn ? `<div class="glass-card rounded-3xl border-sky-400/25 p-4"><p class="text-xs font-extrabold text-sky-300">اعلان سراسری</p><p class="mt-1 font-bold">${esc(latestAnn.title)}</p><p class="mt-1 text-xs leading-6 text-white/70">${esc(latestAnn.body)}</p></div>` : ""}
+
+        <section class="glass-card rounded-3xl p-4">
+          <div class="mb-2 flex items-center justify-between"><h2 class="text-sm font-extrabold">جدول گروهی (امتیاز مستقل)</h2><button data-nav="leaderboard" class="text-xs font-bold text-amber-300">همه</button></div>
+          <div class="thin-scroll max-h-40 overflow-y-auto">
+            ${groups.length === 0 ? `<p class="py-4 text-center text-xs text-white/40">هنوز گروهی ثبت نشده است</p>` : groups.map((g, i) => `
+              <div class="flex items-center gap-3 border-b border-white/5 py-2 last:border-0">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-xs font-black">${i + 1}</span>
+                <span>${esc(g.avatar)}</span><span class="flex-1 truncate text-sm font-bold">${esc(g.name)}</span>
+                <span class="text-sm font-extrabold text-amber-300">★ ${g.points}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-4">
+          <div class="mb-2 flex items-center justify-between"><h2 class="text-sm font-extrabold">جدول فردی</h2><button data-nav="leaderboard" class="text-xs font-bold text-amber-300">همه</button></div>
+          <div class="thin-scroll max-h-44 overflow-y-auto">
+            ${students.map((s, i) => `
+              <button data-action="view-profile" data-id="${s.id}" class="flex w-full items-center gap-3 border-b border-white/5 py-2 text-right last:border-0">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-xs font-black">${i + 1}</span>
+                ${renderAvatar(s.avatarConfig, 32)}
+                <span class="flex-1 truncate text-sm font-bold">${esc(s.firstName)} ${esc(s.lastName)}</span>
+                <span class="text-sm font-extrabold text-amber-300">★ ${s.points}</span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderProfile(targetUser, isOwn) {
+    const badges = (targetUser.badgeIds || []).map((id) => db.badges.find((b) => b.id === id)).filter(Boolean);
+    const grp = getUserGroup(targetUser.id);
+    const ownedItems = (targetUser.ownedItems || []).map((id) => db.shopItems.find((i) => i.id === id)).filter(Boolean);
+    const ownedByCat = (cat) => ownedItems.filter((i) => i.category === cat).map((i) => ({ id: i.configKey, name: i.name }));
+    const optRow = (title, field, list) => `
+      <div><p class="mb-1.5 text-xs font-bold text-amber-100/70">${title}</p><div class="flex flex-wrap gap-1.5">
+        ${list.map((o) => `<button data-action="profile-equip" data-field="${field}" data-val="${o.id}" class="rounded-lg border px-2.5 py-1.5 text-xs font-bold ${targetUser.avatarConfig[field] === o.id ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">${esc(o.name)}</button>`).join("")}
+      </div></div>`;
+
+    return `
+      <div class="flex flex-col gap-5">
+        ${!isOwn ? `<button data-nav="leaderboard" class="self-start rounded-xl border border-white/15 px-3 py-1.5 text-xs text-white/70">← بازگشت</button>` : ""}
+        <div class="glass-card rounded-3xl border-amber-400/25 p-5 text-center">
+          <div class="stage-3d flex justify-center py-2">
+            <div class="char-3d-wrap neon-ring rounded-3xl p-1" style="transform:rotateY(${state.charAngle}deg);">
+              ${renderAvatar(targetUser.avatarConfig, 176)}
+            </div>
+          </div>
+          <div class="mt-3 flex items-center justify-center gap-3">
+            <span class="text-[11px] text-white/50">چرخش ۳۶۰ درجه کاراکتر</span>
+            <input id="char-rotate" type="range" min="-180" max="180" value="${state.charAngle}" class="w-36 accent-amber-400" />
+          </div>
+          <h1 class="mt-3 text-xl font-black">${esc(targetUser.firstName)} ${esc(targetUser.lastName)}</h1>
+          <p class="text-xs text-white/50" dir="ltr">@${esc(targetUser.username)} • سطح ${getLevel(targetUser.points)}</p>
+          ${grp ? `<p class="mt-1 text-xs font-bold text-emerald-300">گروه: ${esc(grp.avatar)} ${esc(grp.name)}</p>` : ""}
+          <div class="mt-3 flex flex-wrap justify-center gap-2">
+            <span class="rounded-xl bg-amber-500/15 px-3 py-1.5 text-xs font-extrabold text-amber-300">★ ${targetUser.points} امتیاز</span>
+            ${isOwn ? `<span class="rounded-xl bg-sky-500/15 px-3 py-1.5 text-xs font-extrabold text-sky-300">🪙 ${targetUser.tokens} توکن</span>` : ""}
+            <span class="rounded-xl bg-rose-500/15 px-3 py-1.5 text-xs font-extrabold text-rose-300">♥ ${targetUser.totalSalawat || 0} صلوات</span>
+          </div>
+        </div>
+
+        ${isOwn ? `
+          <div class="glass-card flex items-center justify-between rounded-3xl border-dashed border-amber-400/40 p-4">
+            <div><p class="text-xs text-amber-200/70">کد اختصاصی شما</p><p class="text-lg font-black tracking-widest text-amber-200" dir="ltr">${esc(targetUser.personalCode)}</p></div>
+            <button data-action="copy-text" data-text="${esc(targetUser.personalCode)}" class="rounded-xl border border-amber-400/40 p-2.5 text-amber-300"><i data-lucide="copy" class="h-4 w-4"></i></button>
+          </div>
+        ` : ""}
+
+        <div class="glass-card rounded-3xl p-4">
+          <h2 class="mb-2 text-sm font-extrabold">نشان‌ها و دستاوردها</h2>
+          ${badges.length === 0 ? `<p class="text-xs text-white/40">هنوز نشانی دریافت نشده است.</p>` : `<div class="flex flex-wrap gap-2">${badges.map((b) => `<span class="rounded-2xl border px-3 py-1.5 text-xs font-bold" style="border-color:${b.color}66;color:${b.color}">${esc(b.name)} (${esc(b.rarity)})</span>`).join("")}</div>`}
+        </div>
+
+        ${isOwn ? `
+          <div class="glass-card rounded-3xl p-4">
+            <button data-action="toggle-profile-edit" class="flex w-full items-center justify-between font-extrabold text-sm"><span>شخصی‌سازی کاراکتر</span><span>${state.profileEditing ? "▴" : "▾"}</span></button>
+            ${state.profileEditing ? `<div class="mt-4 flex flex-col gap-3">
+              ${optRow("بنر", "banner", [...BANNERS.filter((o) => o.free), ...ownedByCat("banner")])}
+              ${optRow("پوست", "skin", SKINS)}
+              ${optRow("مدل مو", "hair", HAIRS)}
+              ${optRow("رنگ مو", "hairColor", [...HAIR_COLORS.filter((o) => o.free), ...ownedByCat("hair")])}
+              ${optRow("لباس", "outfit", [...OUTFITS.filter((o) => o.free), ...ownedByCat("outfit")])}
+              ${optRow("قاب", "frame", [...FRAMES.filter((o) => o.free), ...ownedByCat("frame")])}
+              ${optRow("نشان آواتار", "badge", [...AVATAR_BADGES.filter((b) => ownedItems.some((i) => i.configKey === b.id)), { id: "", name: "بدون نشان" }])}
+            </div>` : ""}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function renderPaymentsStudent(user) {
+    const myPays = db.payments.filter((p) => p.userId === user.id);
+    const activeItems = db.paymentItems.filter((i) => i.active !== false);
+    const modalItem = state.payModalItemId ? db.paymentItems.find((i) => i.id === state.payModalItemId) : null;
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">سامانه پرداخت‌ها</h1>
+        <p class="text-xs text-white/55">تمامی پرداخت‌ها اختیاری بوده و کاملاً مستقل از امتیاز و توکن است.</p>
+        ${activeItems.length === 0 ? `<div class="glass-card rounded-3xl p-6 text-center text-sm text-white/45">در حال حاضر مورد پرداختی توسط مدیر تعریف نشده است.</div>` : activeItems.map((it) => `
+          <div class="glass-card rounded-3xl p-4">
+            <div class="flex items-center justify-between gap-2">
+              <div><p class="font-extrabold">${esc(it.title)}</p><p class="text-xs text-white/55">${esc(it.description)}</p></div>
+              <span class="shrink-0 rounded-xl bg-amber-500/15 px-3 py-1.5 text-sm font-black text-amber-300">${fmtNum(it.amount)} تومان</span>
+            </div>
+            <button data-action="open-pay-modal" data-id="${it.id}" class="mt-3 w-full rounded-2xl bg-amber-500 py-2.5 text-sm font-extrabold text-emerald-950">پرداخت (آنلاین / کارت‌به‌کارت)</button>
+          </div>
+        `).join("")}
+
+        <section class="glass-card rounded-3xl p-4">
+          <h2 class="mb-2 text-sm font-extrabold">سوابق پرداخت من</h2>
+          ${myPays.length === 0 ? `<p class="py-4 text-center text-xs text-white/40">تراکنشی ثبت نشده است</p>` : myPays.map((p) => `
+            <div class="border-b border-white/10 py-2.5 last:border-0 text-xs">
+              <div class="flex justify-between font-bold"><span>${esc(p.itemTitle)} (${fmtNum(p.amount)} تومان)</span><span class="${p.status === "approved" ? "text-emerald-300" : p.status === "rejected" ? "text-rose-300" : "text-amber-300"}">${p.status === "approved" ? "تأییدشده" : p.status === "rejected" ? "ردشده" : "در انتظار بررسی"}</span></div>
+              <p class="mt-0.5 text-white/50">روش: ${p.method === "online" ? "آنلاین" : "کارت‌به‌کارت"} | پیگیری: ${esc(p.trackingCode || "—")}</p>
+              ${p.rejectReason ? `<p class="text-rose-300">علت رد: ${esc(p.rejectReason)}</p>` : ""}
+            </div>
+          `).join("")}
+        </section>
+
+        ${modalItem ? `
+          <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-4 backdrop-blur-sm sm:items-center">
+            <div class="fade-up glass-card w-full max-w-sm rounded-3xl p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between"><h3 class="font-extrabold">${esc(modalItem.title)}</h3><button data-action="close-pay-modal" class="text-white/60">✕</button></div>
+              <p class="text-center text-lg font-black text-amber-300">${fmtNum(modalItem.amount)} تومان</p>
+              <div class="flex gap-2">
+                ${db.settings.online_gateway_enabled ? `<button data-action="set-pay-method" data-m="online" class="flex-1 rounded-xl border py-2 text-xs font-extrabold ${state.payMethod === "online" ? "border-emerald-400 bg-emerald-500/20 text-emerald-200" : "border-white/10 bg-white/5 text-white/60"}">درگاه آنلاین</button>` : ""}
+                <button data-action="set-pay-method" data-m="card" class="flex-1 rounded-xl border py-2 text-xs font-extrabold ${state.payMethod === "card" ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">کارت‌به‌کارت</button>
+              </div>
+              ${state.payMethod === "online" && db.settings.online_gateway_enabled ? `
+                <div class="rounded-2xl border border-emerald-400/25 bg-emerald-900/20 p-3 text-xs leading-6 text-emerald-100/80">
+                  درگاه پرداخت آنلاین آماده است. با کلیک روی دکمه زیر تراکنش ثبت و کد پیگیری صادر می‌شود (در نسخه سرور به درگاه شاپرک/زرین‌پال متصل می‌شود).
+                </div>
+                <button data-action="submit-online-pay" data-id="${modalItem.id}" class="rounded-2xl bg-emerald-500 py-3 text-sm font-extrabold text-emerald-950">اتصال و پرداخت آنلاین</button>
+              ` : `
+                <div class="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs">
+                  <p class="text-white/65">شماره کارت مقصد:</p>
+                  <div class="mt-1 flex items-center justify-between">
+                    <span class="font-black tracking-widest text-amber-200" dir="ltr">${esc(db.settings.bank_card_number || "توسط مدیر ثبت نشده")}</span>
+                    ${db.settings.bank_card_number ? `<button data-action="copy-text" data-text="${esc(db.settings.bank_card_number)}" class="text-amber-300">کپی</button>` : ""}
+                  </div>
+                  <p class="mt-1 text-white/70">${esc(db.settings.bank_card_holder)} ${db.settings.bank_name ? "— " + esc(db.settings.bank_name) : ""}</p>
+                </div>
+                <input id="pay-tracking" value="${esc(state.payTracking)}" placeholder="شماره پیگیری / ۴ رقم آخر کارت" dir="ltr" class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-center text-sm outline-none" />
+                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-amber-400/40 bg-white/5 py-3 text-xs font-bold text-amber-200">
+                  <i data-lucide="upload" class="h-4 w-4"></i> ${state.payReceiptImg ? "تصویر رسید انتخاب شد ✓" : "بارگذاری تصویر رسید واریز"}
+                  <input id="pay-receipt-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button data-action="submit-card-pay" data-id="${modalItem.id}" class="rounded-2xl bg-amber-500 py-3 text-sm font-extrabold text-emerald-950">ارسال رسید برای تأیید مدیر</button>
+              `}
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function renderAbout() {
+    const isDirectVideo = db.settings.about_video && (db.settings.about_video.startsWith("data:video") || /\.(mp4|webm|ogg)(\?|$)/i.test(db.settings.about_video));
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">درباره ما</h1>
+        <div class="glass-card flex flex-col items-center gap-3 rounded-3xl p-5 text-center">
+          ${renderLogo(76)}
+          <h2 class="text-lg font-black text-amber-100">${esc(db.settings.logo_text)}</h2>
+          <p class="whitespace-pre-line text-sm leading-8 text-white/75">${esc(db.settings.about_text || "اطلاعات این بخش از پنل مدیر قابل تنظیم است.")}</p>
+        </div>
+        ${db.settings.about_image ? `<div class="overflow-hidden rounded-3xl border border-white/15"><img src="${esc(db.settings.about_image)}" alt="تصویر هیئت" class="w-full object-cover" /></div>` : ""}
+        ${db.settings.about_video ? (isDirectVideo
+          ? `<div class="overflow-hidden rounded-3xl border border-white/15"><video controls src="${esc(db.settings.about_video)}" class="w-full"></video></div>`
+          : `<a href="${esc(db.settings.about_video)}" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 rounded-2xl bg-amber-500 py-3.5 font-extrabold text-emerald-950"><i data-lucide="play-circle" class="h-5 w-5"></i> مشاهده ویدیو معرفی</a>`) : ""}
+        ${db.settings.about_staff ? `<div class="glass-card rounded-3xl p-4"><h3 class="mb-1 text-sm font-extrabold text-emerald-300">عوامل و کادر اجرایی</h3><p class="whitespace-pre-line text-xs leading-7 text-white/75">${esc(db.settings.about_staff)}</p></div>` : ""}
+        ${db.settings.about_contact ? `<div class="glass-card rounded-3xl p-4"><h3 class="mb-1 text-sm font-extrabold text-sky-300">راه‌های ارتباطی</h3><p class="whitespace-pre-line text-xs leading-7 text-white/75">${esc(db.settings.about_contact)}</p></div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderEvents() {
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">برنامه اعتکاف و رویدادها</h1>
+        ${db.events.length === 0 ? `<div class="glass-card rounded-3xl p-6 text-center text-sm text-white/45">هنوز رویدادی ثبت نشده است.</div>` : db.events.map((ev) => `
+          <div class="glass-card rounded-3xl p-4">
+            <div class="flex items-center justify-between"><h2 class="font-extrabold text-amber-200">${esc(ev.title)}</h2><span class="rounded-xl bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300">${esc(ev.datetime)}</span></div>
+            <p class="mt-2 text-xs leading-7 text-white/75">${esc(ev.description)}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderChatStudent(user) {
+    if (!db.settings.messaging_enabled) return `<div class="glass-card rounded-3xl p-6 text-center text-sm text-white/50">سیستم پیام‌رسانی توسط مدیر غیرفعال شده است.</div>`;
+    const g = getUserGroup(user.id);
+    if (!g) return `<div class="glass-card rounded-3xl p-6 text-center text-sm text-white/50">برای استفاده از چت گروهی، ابتدا باید توسط مربی عضو یک گروه شوید.</div>`;
+    const msgs = db.messages.filter((m) => m.type === "group" && m.groupId === g.id);
+    return `
+      <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+        <h1 class="font-extrabold text-emerald-200">چت گروه ${esc(g.avatar)} ${esc(g.name)}</h1>
+        <div class="thin-scroll h-80 overflow-y-auto flex flex-col gap-2 rounded-2xl bg-black/30 p-3">
+          ${msgs.length === 0 ? `<p class="py-12 text-center text-xs text-white/40">هنوز پیامی ثبت نشده است</p>` : msgs.map((m) => {
+            const s = db.users.find((u) => u.id === m.fromId);
+            const mine = m.fromId === user.id;
+            return `<div class="max-w-[82%] rounded-2xl px-3.5 py-2 text-xs ${mine ? "self-start bg-amber-500/20 text-amber-100" : "self-end bg-white/10 text-white/85"}"><p class="mb-0.5 text-[10px] font-bold opacity-60">${s ? esc(s.firstName) : ""}</p><p>${esc(m.text)}</p></div>`;
+          }).join("")}
+        </div>
+        <div class="flex gap-2">
+          <input id="chat-input" value="${esc(state.chatInput)}" placeholder="پیام بنویسید…" class="flex-1 rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-sm outline-none" />
+          <button data-action="send-group-msg" data-gid="${g.id}" class="rounded-2xl bg-amber-500 px-5 text-xs font-extrabold text-emerald-950">ارسال</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStopwatch() {
+    const sec = Math.floor(state.swMs / 1000);
+    const min = Math.floor(sec / 60);
+    const remS = sec % 60;
+    const cs = Math.floor((state.swMs % 1000) / 10);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `
+      <div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center gap-5">
+        <h1 class="text-xl font-black">کرنومتر</h1>
+        <p id="sw-display" class="text-5xl font-black tracking-wider text-amber-200" dir="ltr">${pad(min)}:${pad(remS)}.${pad(cs)}</p>
+        <div class="flex gap-3 w-full">
+          <button data-action="sw-toggle" class="flex-1 rounded-2xl py-3.5 font-extrabold ${state.swRunning ? "bg-rose-500 text-white" : "bg-emerald-500 text-emerald-950"}">${state.swRunning ? "توقف" : "شروع"}</button>
+          <button data-action="sw-reset" class="rounded-2xl border border-white/15 px-5 py-3.5 font-bold text-white/75">صفر</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderQuantumStudent() {
+    return `
+      <div class="glass-card rounded-3xl p-5 flex flex-col gap-3">
+        <h1 class="text-xl font-black text-emerald-200">کوانتوم — کد به متن</h1>
+        <p class="text-xs text-white/55">کد ۵ کاراکتری اعلام‌شده توسط مدیر را وارد کنید:</p>
+        <div class="flex gap-2">
+          <input id="q-decode-in" value="${esc(state.qDecodeIn)}" placeholder="کد ۵ کاراکتری" maxlength="6" dir="ltr" class="flex-1 rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-center text-lg tracking-[0.3em] uppercase outline-none" />
+          <button data-action="q-decode" class="rounded-2xl bg-emerald-500 px-5 font-extrabold text-emerald-950">باز کردن</button>
+        </div>
+        ${state.qDecodedText ? `<div class="rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-4 text-sm font-bold leading-8">${esc(state.qDecodedText)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderWorship(user) {
+    const tabs = [
+      { k: "mafateh", l: "مفاتیح" }, { k: "quran", l: "قرآن" },
+      { k: "duas", l: "ادعیه" }, { k: "ahkam", l: "احکام" }
+    ];
+    const list = db.worship[state.worshipTab] || [];
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">بخش عبادت</h1>
+        <div class="glass-card rounded-3xl border-rose-400/25 p-5 text-center">
+          <h2 class="font-extrabold text-rose-300">صلوات‌شمار</h2>
+          <div class="my-3 flex items-center justify-center gap-4">
+            <button data-action="salawat-reset" class="rounded-xl border border-white/15 p-3 text-white/60"><i data-lucide="rotate-ccw" class="h-4 w-4"></i></button>
+            <div><p class="text-4xl font-black text-rose-200">${state.sessionSalawat}</p><p class="text-[11px] text-white/40">این جلسه</p></div>
+            <button data-action="salawat-add" data-n="1" class="pulse-glow flex h-16 w-16 items-center justify-center rounded-full bg-rose-500 text-white active:scale-90"><i data-lucide="plus" class="h-7 w-7"></i></button>
+          </div>
+          <div class="flex justify-center gap-2">${[10,50,100].map((n) => `<button data-action="salawat-add" data-n="${n}" class="rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-bold text-rose-200">+${n}</button>`).join("")}</div>
+          <p class="mt-2 text-xs text-white/50">مجموع کل: <strong class="text-rose-300">${user.totalSalawat || 0}</strong></p>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          ${tabs.map((t) => `<button data-action="worship-tab" data-tab="${t.k}" class="rounded-2xl border px-4 py-2 text-xs font-bold ${state.worshipTab === t.k ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">${t.l}</button>`).join("")}
+        </div>
+        <div class="flex flex-col gap-2.5">
+          ${list.map((it, i) => `
+            <div class="glass-card rounded-2xl overflow-hidden">
+              <button data-action="worship-toggle" data-idx="${i}" class="flex w-full items-center justify-between p-4 text-right font-bold text-sm"><span>${esc(it.title)}</span><span>${state.worshipOpenIdx === i ? "▴" : "▾"}</span></button>
+              ${state.worshipOpenIdx === i ? `<div class="border-t border-white/10 p-4 text-sm leading-9 text-emerald-50/90">${esc(it.text)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderGames() {
+    if (state.gameMode === "menu") {
+      return `
+        <div class="flex flex-col gap-4">
+          <h1 class="text-xl font-black">بخش بازی‌ها</h1>
+          <button data-action="start-quiz" class="glass-card card-3d flex items-center gap-4 rounded-3xl border-emerald-400/25 p-5 text-right">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300"><i data-lucide="book-open-check" class="h-7 w-7"></i></span>
+            <span><span class="block text-lg font-extrabold">مسابقه احکام</span><span class="block text-xs text-white/60">۱۰ سوال با زمان‌سنج • هر پاسخ درست ۱۰ امتیاز</span></span>
+          </button>
+          <button data-action="open-spy" class="glass-card card-3d flex items-center gap-4 rounded-3xl border-violet-400/25 p-5 text-right">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/20 text-violet-300"><i data-lucide="eye" class="h-7 w-7"></i></span>
+            <span><span class="block text-lg font-extrabold">بازی جاسوس (گروهی حضوری)</span><span class="block text-xs text-white/60">حداقل ۳ بازیکن با یک گوشی • کشف جاسوس</span></span>
+          </button>
+        </div>
+      `;
+    }
+    if (state.gameMode === "quiz") {
+      if (state.quizDone) {
+        return `<div class="glass-card rounded-3xl p-6 text-center flex flex-col items-center gap-3"><h2 class="text-2xl font-black text-amber-200">پایان مسابقه!</h2><p>پاسخ درست: ${state.quizCorrect} از ${state.quizQs.length}</p><div class="flex gap-2 mt-2"><button data-action="start-quiz" class="rounded-2xl bg-amber-500 px-5 py-2.5 font-extrabold text-emerald-950">دوباره</button><button data-action="game-menu" class="rounded-2xl border border-white/15 px-5 py-2.5 text-white/75">بازگشت</button></div></div>`;
+      }
+      const q = state.quizQs[state.quizIdx];
+      return `
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between"><button data-action="game-menu" class="rounded-xl border border-white/10 px-3 py-1.5 text-xs">خروج</button><span class="text-xs">سوال ${state.quizIdx + 1}/${state.quizQs.length}</span><span class="rounded-xl bg-amber-500/20 px-3 py-1.5 text-xs font-black text-amber-300" id="quiz-timer-badge">${state.quizTimeLeft}</span></div>
+          <div class="glass-card rounded-3xl p-5 font-extrabold leading-9">${esc(q.question)}</div>
+          <div class="flex flex-col gap-2.5">${q.options.map((o, i) => {
+            let cls = "border-white/10 bg-white/5";
+            if (state.quizSelected !== null) {
+              if (i === q.answerIndex) cls = "border-emerald-400 bg-emerald-500/20 text-emerald-200";
+              else if (i === state.quizSelected) cls = "border-rose-400 bg-rose-500/20 text-rose-200";
+            }
+            return `<button data-action="quiz-answer" data-idx="${i}" ${state.quizSelected !== null ? "disabled" : ""} class="rounded-2xl border p-4 text-right text-sm font-bold ${cls}">${esc(o)}</button>`;
+          }).join("")}</div>
+        </div>
+      `;
+    }
+    if (state.spyPhase === "setup") {
+      return `
+        <div class="flex flex-col gap-3">
+          <button data-action="game-menu" class="self-start rounded-xl border border-white/10 px-3 py-1.5 text-xs">بازگشت</button>
+          <h2 class="text-lg font-black">بازی جاسوس</h2>
+          ${state.spyNames.map((nm, i) => `<div class="flex gap-2"><input data-spy-name="${i}" value="${esc(nm)}" placeholder="نام بازیکن ${i + 1}" class="flex-1 rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-sm outline-none" />${state.spyNames.length > 3 ? `<button data-action="spy-rem-player" data-idx="${i}" class="rounded-2xl border border-rose-400/25 px-3 text-rose-300">✕</button>` : ""}</div>`).join("")}
+          ${state.spyNames.length < 8 ? `<button data-action="spy-add-player" class="rounded-2xl border border-white/15 py-2 text-xs font-bold">+ افزودن بازیکن</button>` : ""}
+          <button data-action="spy-start-local" class="rounded-2xl bg-violet-500 py-3.5 font-extrabold text-white">شروع بازی</button>
+        </div>
+      `;
+    }
+    if (state.spyPhase === "reveal") {
+      const p = state.spyRoles[state.spyRevealIdx];
+      return `<div class="glass-card rounded-3xl p-6 text-center flex flex-col gap-4"><p class="text-xs text-white/60">گوشی را بدهید دست:</p><h2 class="text-2xl font-black text-amber-200">${esc(p.name)}</h2>${!state.spyCardShown ? `<button data-action="spy-show-card" class="rounded-2xl bg-amber-500 py-3.5 font-extrabold text-emerald-950">نمایش کلمه مخفی</button>` : `<div class="rounded-2xl border p-4 ${p.isSpy ? "border-rose-400/40 bg-rose-900/30" : "border-emerald-400/40 bg-emerald-900/30"}"><p class="text-xs font-bold">${p.isSpy ? "تو جاسوس هستی!" : "شهروند"}</p><p class="mt-2 text-3xl font-black">${esc(p.word)}</p></div><button data-action="spy-next-player" class="rounded-2xl bg-emerald-500 py-3.5 font-extrabold text-emerald-950">${state.spyRevealIdx + 1 < state.spyRoles.length ? "نفر بعدی" : "شروع رأی‌گیری"}</button>`}</div>`;
+    }
+    if (state.spyPhase === "discuss") {
+      return `<div class="flex flex-col gap-3"><h2 class="text-center text-lg font-black text-amber-200">جاسوس کیست؟ انتخاب کنید:</h2>${state.spyRoles.map((p, i) => `<button data-action="spy-vote-local" data-idx="${i}" class="glass-card rounded-2xl p-4 text-right font-bold flex justify-between"><span>${esc(p.name)}</span><span class="text-xs text-rose-300">انتخاب</span></button>`).join("")}</div>`;
+    }
+    return `<div class="glass-card rounded-3xl p-5 text-center flex flex-col gap-3"><h2 class="text-xl font-black text-amber-200">${state.spyCaught ? "آفرین! جاسوس گرفته شد!" : "جاسوس فرار کرد!"}</h2>${state.spyRoles.map((p) => `<div class="flex justify-between border-b border-white/10 py-2 text-sm"><span>${esc(p.name)}</span><span class="${p.isSpy ? "text-rose-300 font-bold" : "text-emerald-300"}">${p.isSpy ? "جاسوس" : "شهروند"} (${esc(p.word)})</span></div>`).join("")}<button data-action="game-menu" class="mt-2 rounded-2xl bg-amber-500 py-3 font-extrabold text-emerald-950">بازگشت</button></div>`;
+  }
+
+  function renderMissions(user) {
+    const ch = db.settings.channel_link || "";
+    return `
+      <div class="flex flex-col gap-3.5">
+        <h1 class="text-xl font-black">مأموریت‌های فردی</h1>
+        ${db.missions.filter((m) => m.active !== false).map((m) => {
+          const p = getMissionProg(user.id, m.id);
+          const pct = Math.min(100, Math.round((p.progress / Math.max(1, m.target)) * 100));
+          return `
+            <div class="glass-card rounded-3xl p-4">
+              <div class="flex justify-between gap-2"><h2 class="font-extrabold">${esc(m.title)}</h2>${p.completed ? `<span class="text-xs font-bold text-emerald-400">تکمیل ✓</span>` : ""}</div>
+              <p class="mt-1 text-xs leading-6 text-white/60">${esc(m.description)}</p>
+              <div class="mt-2.5 flex flex-wrap gap-2 text-xs font-bold">
+                ${m.rewardPoints > 0 ? `<span class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-amber-300">★ ${m.rewardPoints} امتیاز</span>` : ""}
+                ${m.rewardTokens > 0 ? `<span class="rounded-lg bg-sky-500/15 px-2.5 py-1 text-sky-300">🪙 ${m.rewardTokens} توکن</span>` : ""}
+              </div>
+              ${m.missionType === "progress" && !p.completed ? `<div class="mt-3"><div class="flex justify-between text-[11px] text-white/55"><span>پیشرفت</span><span>${p.progress}/${m.target}</span></div><div class="mt-1 h-2 rounded-full bg-white/10"><div class="h-full rounded-full bg-amber-400" style="width:${pct}%"></div></div></div>` : ""}
+              <div class="mt-3 flex gap-2">
+                ${m.title.includes("کانال") && ch ? `<a href="${esc(ch)}" target="_blank" rel="noreferrer" class="flex-1 rounded-2xl bg-sky-500 py-2.5 text-center text-xs font-extrabold text-white">ورود به کانال</a>` : ""}
+                ${!p.completed ? `<button data-action="do-mission" data-id="${m.id}" class="flex-1 rounded-2xl bg-amber-500 py-2.5 text-xs font-extrabold text-emerald-950">${m.missionType === "progress" ? "ثبت پیشرفت (+۱)" : "انجام دادم"}</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderLeaderboard(user) {
+    const students = getStudentsSorted();
+    const groups = getGroupsSorted();
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">رتبه‌بندی</h1>
+        <div class="flex gap-2">
+          <button data-action="lb-tab" data-tab="individual" class="flex-1 rounded-2xl border py-2.5 text-sm font-extrabold ${state.lbTab === "individual" ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">فردی</button>
+          <button data-action="lb-tab" data-tab="group" class="flex-1 rounded-2xl border py-2.5 text-sm font-extrabold ${state.lbTab === "group" ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">گروهی</button>
+        </div>
+        ${state.lbTab === "individual" ? (students.length === 0 ? `<p class="py-8 text-center text-sm text-white/40">هنوز دانش‌آموزی ثبت‌نام نکرده است</p>` : students.map((s, i) => `
+          <button data-action="view-profile" data-id="${s.id}" class="glass-card flex items-center gap-3 rounded-3xl p-3 text-right ${s.id === user.id ? "border-amber-400/50" : ""}">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-black">${i + 1}</span>
+            ${renderAvatar(s.avatarConfig, 42)}
+            <span class="flex-1 min-w-0"><span class="block truncate font-bold text-sm">${esc(s.firstName)} ${esc(s.lastName)}</span><span class="text-[11px] text-white/50">سطح ${getLevel(s.points)}</span></span>
+            <span class="font-extrabold text-amber-300">★ ${s.points}</span>
+          </button>
+        `).join("")) : (groups.length === 0 ? `<p class="py-8 text-center text-sm text-white/40">هنوز گروهی ساخته نشده است</p>` : groups.map((g, i) => `
+          <div class="glass-card flex items-center gap-3 rounded-3xl p-3">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-black">${i + 1}</span>
+            <span class="text-2xl">${esc(g.avatar)}</span>
+            <span class="flex-1"><span class="block font-extrabold text-sm">${esc(g.name)}</span><span class="text-[11px] text-white/50">${g.memberCount} عضو</span></span>
+            <span class="font-extrabold text-amber-300">★ ${g.points}</span>
+          </div>
+        `).join(""))}
+      </div>
+    `;
+  }
+
+  function renderShop(user) {
+    const CATS = [{ k: "all", l: "همه" }, { k: "hair", l: "مو" }, { k: "outfit", l: "لباس" }, { k: "frame", l: "قاب" }, { k: "banner", l: "بنر" }, { k: "badge", l: "نشان" }];
+    const map = { hair: "hairColor", outfit: "outfit", frame: "frame", banner: "banner", badge: "badge" };
+    const items = state.shopCat === "all" ? db.shopItems : db.shopItems.filter((i) => i.category === state.shopCat);
+    return `
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center justify-between"><h1 class="text-xl font-black">فروشگاه</h1><span class="rounded-2xl bg-sky-500/15 px-3.5 py-1.5 text-sm font-extrabold text-sky-300">🪙 ${user.tokens} توکن</span></div>
+        <div class="flex gap-2 overflow-x-auto pb-1">${CATS.map((c) => `<button data-action="shop-cat" data-cat="${c.k}" class="rounded-xl border px-3.5 py-1.5 text-xs font-bold ${state.shopCat === c.k ? "border-amber-400 bg-amber-500/20 text-amber-200" : "border-white/10 bg-white/5 text-white/60"}">${c.l}</button>`).join("")}</div>
+        <div class="grid grid-cols-2 gap-3">
+          ${items.map((it) => {
+            const owned = (user.ownedItems || []).includes(it.id);
+            const eq = user.avatarConfig[map[it.category]] === it.configKey;
+            return `<div class="glass-card flex flex-col items-center gap-2 rounded-3xl p-3.5">${renderAvatar({ ...user.avatarConfig, [map[it.category]]: it.configKey }, 80)}<p class="text-xs font-extrabold">${esc(it.name)}</p>${owned ? `<button data-action="shop-equip" data-id="${it.id}" ${eq ? "disabled" : ""} class="w-full rounded-xl py-2 text-xs font-extrabold ${eq ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10"}">${eq ? "فعال ✓" : "تجهیز"}</button>` : `<button data-action="shop-buy" data-id="${it.id}" class="w-full rounded-xl bg-amber-500 py-2 text-xs font-extrabold text-emerald-950">${it.price} توکن</button>`}</div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderNotifications(user) {
+    const mine = db.notifications.filter((n) => n.userId === user.id);
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">اعلان‌ها</h1>
+        ${db.announcements.map((a) => `<div class="glass-card rounded-3xl border-sky-400/25 p-4"><p class="font-extrabold text-sky-200">${esc(a.title)}</p><p class="mt-1 text-xs leading-6 text-white/75">${esc(a.body)}</p></div>`).join("")}
+        ${mine.length === 0 ? `<p class="py-6 text-center text-xs text-white/40">اعلان شخصی جدیدی ندارید</p>` : mine.map((n) => `<div class="glass-card rounded-3xl p-4"><p class="font-extrabold text-sm">${esc(n.title)}</p><p class="mt-1 text-xs text-white/70">${esc(n.body)}</p></div>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderSearch() {
+    const q = state.searchQ.trim().toLowerCase();
+    const res = q ? db.users.filter((u) => u.role === "student" && (u.username.toLowerCase().includes(q) || u.firstName.includes(state.searchQ.trim()) || u.lastName.includes(state.searchQ.trim()))) : [];
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">جست‌وجوی کاربران</h1>
+        <div class="flex gap-2"><input id="search-input" value="${esc(state.searchQ)}" placeholder="نام یا نام کاربری…" class="flex-1 rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm outline-none" /><button data-action="do-search" class="rounded-2xl bg-amber-500 px-5 text-sm font-extrabold text-emerald-950">جستجو</button></div>
+        ${res.map((r) => `<button data-action="view-profile" data-id="${r.id}" class="glass-card flex items-center gap-3 rounded-3xl p-3 text-right">${renderAvatar(r.avatarConfig, 44)}<span class="flex-1"><span class="block font-bold text-sm">${esc(r.firstName)} ${esc(r.lastName)}</span><span class="text-xs text-white/45" dir="ltr">@${esc(r.username)}</span></span><span class="text-amber-300 font-extrabold">★ ${r.points}</span></button>`).join("")}
+      </div>
+    `;
+  }
+
+  function renderSettingsStudent(user) {
+    const inputCls = "w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-sm outline-none";
+    return `
+      <div class="flex flex-col gap-4">
+        <h1 class="text-xl font-black">تنظیمات حساب</h1>
+        <div class="glass-card rounded-3xl p-4 flex flex-col gap-3">
+          <input id="set-first" value="${esc(user.firstName)}" placeholder="نام" class="${inputCls}" />
+          <input id="set-last" value="${esc(user.lastName)}" placeholder="نام خانوادگی" class="${inputCls}" />
+          <select id="set-grade" class="${inputCls} bg-[#0b1f1a]">${GRADES.map((g) => `<option value="${esc(g)}" ${user.grade === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
+          <input id="set-school" value="${esc(user.school || "")}" placeholder="مدرسه" class="${inputCls}" />
+          <button data-action="save-profile" class="rounded-2xl bg-amber-500 py-3 text-sm font-extrabold text-emerald-950">ذخیره تغییرات</button>
+        </div>
+        <button data-action="logout" class="rounded-2xl bg-rose-500/20 py-3.5 text-sm font-extrabold text-rose-300">خروج از حساب</button>
+      </div>
+    `;
+  }
+
+  function renderConfirmModal() {
+    if (!state.confirmModal) return "";
+    return `
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div class="fade-up glass-card w-full max-w-sm rounded-3xl p-6 text-center">
+          <h3 class="text-lg font-black">${esc(state.confirmModal.title)}</h3>
+          <p class="mt-2 text-sm text-white/70">${esc(state.confirmModal.body)}</p>
+          <div class="mt-5 flex gap-3">
+            <button data-action="confirm-yes" class="flex-1 rounded-2xl bg-rose-500 py-3 font-extrabold text-white">تأیید</button>
+            <button data-action="confirm-no" class="flex-1 rounded-2xl border border-white/15 py-3 text-white/75">انصراف</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    const root = document.getElementById("app");
+    if (!root) return;
+    if (!state.splashDone) root.innerHTML = renderSplash();
+    else if (state.route === "onboarding" && !getUser()) root.innerHTML = renderOnboarding();
+    else {
+      const user = getUser();
+      if (!user) root.innerHTML = renderRoleSelect();
+      else if (user.role === "admin") root.innerHTML = renderAdminShell(user);
+      else if (user.role === "coach") root.innerHTML = renderCoachShell(user);
+      else root.innerHTML = renderStudentShell(user);
+    }
+    if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+  }
+
+  // ── File Upload & Select Change Handlers ──
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (!t) return;
+    if (t.dataset && t.dataset.moveGroup) {
+      const uid = Number(t.dataset.moveGroup);
+      const gid = Number(t.value);
+      db.groups.forEach((g) => { g.memberIds = (g.memberIds || []).filter((x) => x !== uid); });
+      if (gid > 0) {
+        const grp = db.groups.find((g) => g.id === gid);
+        if (grp) grp.memberIds.push(uid);
+      }
+      saveDb(); toast("گروه دانش‌آموز به‌روزرسانی شد"); render();
+      return;
+    }
+    const file = t.files && t.files[0];
+    if (!file) return;
+    if (t.id === "adm-restore-file") {
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(String(r.result));
+          if (!parsed.users) throw new Error("invalid");
+          db = parsed; saveDb(); toast("اطلاعات با موفقیت بازیابی شد"); render();
+        } catch (err) { toast("فایل پشتیبان نامعتبر است"); }
+      };
+      r.readAsText(file);
+      return;
+    }
+    const maxBytes = t.id === "cms-about-vid-file" ? 5500000 : 2000000;
+    if (file.size > maxBytes) { toast("حجم فایل بیش از حد مجاز است"); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") return;
+      if (t.id === "adm-logo-file") { db.settings.logo_image = reader.result; saveDb(); toast("لوگو ذخیره شد"); render(); }
+      else if (t.id === "adm-splash-file") { db.settings.splash_image = reader.result; saveDb(); toast("تصویر لوگو موشن ذخیره شد"); render(); }
+      else if (t.id === "cms-about-img-file") { db.settings.about_image = reader.result; saveDb(); toast("تصویر درباره ما ذخیره شد"); render(); }
+      else if (t.id === "cms-about-vid-file") { db.settings.about_video = reader.result; saveDb(); toast("ویدیو درباره ما ذخیره شد"); render(); }
+      else if (t.id === "pay-receipt-file") { state.payReceiptImg = reader.result; toast("تصویر رسید بارگذاری شد"); render(); }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ── Input Handlers ──
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === "char-rotate") {
+      state.charAngle = Number(t.value);
+      const w = document.querySelector(".char-3d-wrap");
+      if (w) w.style.transform = `rotateY(${state.charAngle}deg)`;
+      return;
+    }
+    if (t.id === "staff-code-input") state.staffCodeInput = t.value;
+    else if (t.id === "ob-code") { state.obCode = toEnglishDigits(t.value).toUpperCase().replace(/[^A-Z0-9-]/g, ""); t.value = state.obCode; }
+    else if (t.id === "ob-phone") { state.obPhone = toEnglishDigits(t.value).replace(/[^\d]/g, ""); t.value = state.obPhone; }
+    else if (t.id === "ob-first") state.obFirst = t.value;
+    else if (t.id === "ob-last") state.obLast = t.value;
+    else if (t.id === "ob-grade") state.obGrade = t.value;
+    else if (t.id === "ob-school") state.obSchool = t.value;
+    else if (t.id === "ob-user") { state.obUser = t.value.replace(/[^a-zA-Z0-9_]/g, ""); t.value = state.obUser; }
+    else if (t.id === "adm-code-label") state.adminCodeLabel = t.value;
+    else if (t.id === "adm-code-batch") state.adminCodeBatch = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "nc-name") state.newCoachName = t.value;
+    else if (t.id === "nc-phone") state.newCoachPhone = t.value;
+    else if (t.id === "nc-code") state.newCoachCode = t.value.toUpperCase();
+    else if (t.id === "admin-search") { state.adminSearch = t.value; render(); }
+    else if (t.id === "adm-grp-name") state.grpNewName = t.value;
+    else if (t.id === "adm-grp-coach") state.grpNewCoachId = t.value;
+    else if (t.id === "pay-new-title") state.payNewTitle = t.value;
+    else if (t.id === "pay-new-amount") state.payNewAmount = toEnglishDigits(t.value).replace(/[^\d]/g, "");
+    else if (t.id === "pay-new-desc") state.payNewDesc = t.value;
+    else if (t.id === "pay-tracking") state.payTracking = t.value;
+    else if (t.id === "ann-title") state.annTitle = t.value;
+    else if (t.id === "ann-body") state.annBody = t.value;
+    else if (t.id === "ev-title") state.evTitle = t.value;
+    else if (t.id === "ev-date") state.evDate = t.value;
+    else if (t.id === "ev-desc") state.evDesc = t.value;
+    else if (t.id === "sv-title") state.surveyTitle = t.value;
+    else if (t.id === "mf-title") state.missionForm.title = t.value;
+    else if (t.id === "mf-desc") state.missionForm.description = t.value;
+    else if (t.id === "mf-pts") state.missionForm.rewardPoints = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "mf-tok") state.missionForm.rewardTokens = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "mf-type") state.missionForm.missionType = t.value;
+    else if (t.id === "mf-target") state.missionForm.target = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "if-name") state.itemForm.name = t.value;
+    else if (t.id === "if-cat") state.itemForm.category = t.value;
+    else if (t.id === "if-price") state.itemForm.price = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "if-key") state.itemForm.configKey = t.value;
+    else if (t.id === "q-new-text") state.qNewText = t.value;
+    else if (t.id === "q-new-mode") state.qNewMode = t.value;
+    else if (t.id === "q-new-max") state.qNewMax = t.value.replace(/[^\d]/g, "");
+    else if (t.id === "q-decode-in") { state.qDecodeIn = t.value.toUpperCase(); t.value = state.qDecodeIn; }
+    else if (t.id === "chat-input") state.chatInput = t.value;
+    else if (t.id === "search-input") state.searchQ = t.value;
+    else if (t.id === "coach-gname") state.coachGroupName = t.value;
+    else if (t.dataset.adjP) state.adjPointsInput[Number(t.dataset.adjP)] = t.value;
+    else if (t.dataset.adjT) state.adjTokensInput[Number(t.dataset.adjT)] = t.value;
+    else if (t.dataset.adjR) state.adjReasonInput[Number(t.dataset.adjR)] = t.value;
+    else if (t.dataset.gptsIn) state.grpPtsInput[Number(t.dataset.gptsIn)] = t.value;
+    else if (t.dataset.greasonIn) state.grpReasonInput[Number(t.dataset.greasonIn)] = t.value;
+    else if (t.dataset.rejectReason) state.rejectReasonInput[Number(t.dataset.rejectReason)] = t.value;
+    else if (t.dataset.coachCode) state.coachMemberCodes[Number(t.dataset.coachCode)] = t.value.toUpperCase();
+    else if (t.dataset.cpts) state.coachPtsInputs[Number(t.dataset.cpts)] = t.value;
+    else if (t.dataset.ctok) state.coachTokInputs[Number(t.dataset.ctok)] = t.value;
+    else if (t.dataset.cgpts) state.coachGroupPtsDelta[Number(t.dataset.cgpts)] = t.value;
+    else if (t.dataset.spyName !== undefined) state.spyNames[Number(t.dataset.spyName)] = t.value;
+    else if (t.dataset.svQ !== undefined) state.surveyQs[Number(t.dataset.svQ)].q = t.value;
+    else if (t.dataset.svO !== undefined) state.surveyQs[Number(t.dataset.svO)].options = t.value;
+  });
+
+  // ── Click Handlers ──
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action], [data-nav]");
+    if (!btn) return;
+    if (btn.dataset.nav) { navigate(btn.dataset.nav); return; }
+    const act = btn.dataset.action;
+    const user = getUser();
+
+    if (act === "skip-splash") {
+      if (splashTimerId) clearTimeout(splashTimerId);
+      state.splashDone = true; state.splashPreviewing = false; render();
+    } else if (act === "go-onboarding") {
+      state.obStep = 0; state.obCode = ""; state.obErr = ""; state.route = "onboarding"; render();
+    } else if (act === "open-staff") {
+      state.staffModalRole = btn.dataset.role; state.staffCodeInput = ""; state.staffErr = ""; render();
+    } else if (act === "close-staff") {
+      state.staffModalRole = null; render();
+    } else if (act === "submit-staff") {
+      const code = state.staffCodeInput.trim().toUpperCase();
+      if (state.staffModalRole === "admin") {
+        const adm = db.users.find((u) => u.role === "admin" && (u.accessCode || ADMIN_SECRET).toUpperCase() === code);
+        if (adm) { state.userId = adm.id; saveSessionUid(adm.id); state.staffModalRole = null; state.adminTab = "dashboard"; render(); }
+        else { state.staffErr = "کد دسترسی مدیر نادرست است"; render(); }
+      } else {
+        const coach = db.users.find((u) => u.role === "coach" && (u.accessCode || "").toUpperCase() === code);
+        if (!coach) { state.staffErr = "کد دسترسی مربی نادرست است"; render(); }
+        else if (coach.isBanned) { state.staffErr = "حساب این مربی غیرفعال شده است"; render(); }
+        else { state.userId = coach.id; saveSessionUid(coach.id); state.staffModalRole = null; state.coachTab = "members"; render(); }
+      }
+    } else if (act === "ob-back") {
+      if (state.obStep > 0) { state.obStep -= 1; state.obErr = ""; render(); } else { state.route = "home"; render(); }
+    } else if (act === "ob-check-code") {
+      const c = state.obCode.trim().toUpperCase();
+      if (!c) { state.obErr = "کد دانش‌آموزی را وارد کنید"; render(); return; }
+      const ex = db.users.find((u) => u.role === "student" && (u.personalCode || "").toUpperCase() === c);
+      if (ex) { state.userId = ex.id; saveSessionUid(ex.id); navigate("home"); toast("خوش برگشتید!"); return; }
+      const issued = db.studentCodes.find((x) => x.code.toUpperCase() === c && !x.usedByUserId);
+      if (!issued) { state.obErr = "کد معتبر نیست. کد ورود فقط توسط مدیر صادر می‌شود."; render(); return; }
+      state.obErr = ""; state.obStep = 1; render();
+    } else if (act === "ob-next-1") {
+      if (!state.obFirst.trim() || !state.obLast.trim() || !state.obSchool.trim()) { state.obErr = "نام، نام خانوادگی و مدرسه لازم است"; render(); return; }
+      state.obErr = ""; state.obStep = 2; render();
+    } else if (act === "ob-next-2") {
+      if (state.obUser.length < 3) { state.obErr = "نام کاربری حداقل ۳ کاراکتر باشد"; render(); return; }
+      if (db.users.some((u) => u.username.toLowerCase() === state.obUser.toLowerCase())) { state.obErr = "این نام کاربری تکراری است"; render(); return; }
+      state.obErr = ""; state.obStep = 3; render();
+    } else if (act === "ob-avatar") {
+      state.obAvatar[btn.dataset.field] = btn.dataset.val; render();
+    } else if (act === "ob-finish") {
+      const c = state.obCode.trim().toUpperCase();
+      const issued = db.studentCodes.find((x) => x.code.toUpperCase() === c && !x.usedByUserId);
+      if (!issued) { state.obStep = 0; state.obErr = "کد نامعتبر است"; render(); return; }
+      const nu = {
+        id: ++db.nextId, username: state.obUser, firstName: state.obFirst.trim(), lastName: state.obLast.trim(),
+        role: "student", grade: state.obGrade, school: state.obSchool.trim(), phone: state.obPhone,
+        personalCode: issued.code, points: 0, tokens: 50, totalSalawat: 0, isBanned: false,
+        avatarConfig: { ...state.obAvatar }, ownedItems: [], badgeIds: []
+      };
+      issued.usedByUserId = nu.id;
+      db.users.push(nu);
+      saveDb(); state.userId = nu.id; saveSessionUid(nu.id); navigate("home"); toast("ثبت‌نام تکمیل شد! ۵۰ توکن هدیه گرفتید");
+    } else if (act === "logout") {
+      clearQuizTimer(); if (swTimerId) clearInterval(swTimerId);
+      state.userId = null; saveSessionUid(null); state.drawerOpen = false; state.route = "home"; render();
+    } else if (act === "open-drawer") { state.drawerOpen = true; render(); }
+    else if (act === "close-drawer") { state.drawerOpen = false; render(); }
+    else if (act === "copy-text") { copyText(btn.dataset.text); }
+
+    // ── ADMIN ACTIONS ──
+    else if (act === "admin-tab") { state.adminTab = btn.dataset.tab; render(); }
+    else if (act === "adm-gen-one-code") {
+      const code = generateUniqueCode(5, "");
+      db.studentCodes.unshift({ id: ++db.nextId, code, label: state.adminCodeLabel.trim(), usedByUserId: null, createdAt: new Date().toISOString() });
+      state.adminCodeLabel = ""; saveDb(); toast(`کد ${code} صادر شد`); render();
+    } else if (act === "adm-gen-batch-codes") {
+      const n = Math.min(50, Math.max(1, Number(state.adminCodeBatch || 1)));
+      for (let i = 0; i < n; i++) db.studentCodes.unshift({ id: ++db.nextId, code: generateUniqueCode(5, ""), label: "", usedByUserId: null, createdAt: new Date().toISOString() });
+      saveDb(); toast(`${n} کد ۵ کاراکتری صادر شد`); render();
+    } else if (act === "adm-copy-unused") {
+      copyText(db.studentCodes.filter((c) => !c.usedByUserId).map((c) => c.code).join("\n"));
+    } else if (act === "adm-del-code") {
+      db.studentCodes = db.studentCodes.filter((c) => c.id !== Number(btn.dataset.id)); saveDb(); render();
+    } else if (act === "adm-add-coach") {
+      if (!state.newCoachName.trim()) return toast("نام مربی را وارد کنید");
+      const parts = state.newCoachName.trim().split(" ");
+      const code = state.newCoachCode.trim().toUpperCase() || generateUniqueCode(6, "MR");
+      db.users.push({
+        id: ++db.nextId, username: "coach_" + db.nextId, firstName: parts[0], lastName: parts.slice(1).join(" ") || "مربی",
+        role: "coach", grade: "مربی", school: db.settings.logo_text, phone: state.newCoachPhone.trim(),
+        accessCode: code, personalCode: code, points: 0, tokens: 0, totalSalawat: 0, isBanned: false,
+        avatarConfig: { ...DEFAULT_AVATAR, frame: "f2" }, ownedItems: [], badgeIds: []
+      });
+      state.newCoachName = ""; state.newCoachPhone = ""; state.newCoachCode = "";
+      saveDb(); toast(`حساب مربی ساخته شد — کد ورود: ${code}`); render();
+    } else if (act === "adm-apply-user-balance" && user) {
+      const uid = Number(btn.dataset.uid);
+      const t = db.users.find((u) => u.id === uid);
+      if (!t) return;
+      const dp = Number(state.adjPointsInput[uid] || 0);
+      const dt = Number(state.adjTokensInput[uid] || 0);
+      const r = state.adjReasonInput[uid] || "تنظیم مدیر";
+      if (!dp && !dt) return toast("مقدار امتیاز یا توکن را وارد کنید");
+      if (dp) { logAudit("user", `${t.firstName} ${t.lastName}`, "امتیاز فردی", t.points, Math.max(0, t.points + dp), "مدیر اصلی", r); t.points = Math.max(0, t.points + dp); }
+      if (dt) { logAudit("user", `${t.firstName} ${t.lastName}`, "توکن", t.tokens, Math.max(0, t.tokens + dt), "مدیر اصلی", r); t.tokens = Math.max(0, t.tokens + dt); }
+      state.adjPointsInput[uid] = ""; state.adjTokensInput[uid] = ""; state.adjReasonInput[uid] = "";
+      saveDb(); toast("تغییرات اعمال و در تاریخچه ثبت شد"); render();
+    } else if (act === "adm-zero-user") {
+      const uid = Number(btn.dataset.uid); const f = btn.dataset.field;
+      const t = db.users.find((u) => u.id === uid);
+      if (t) { logAudit("user", `${t.firstName} ${t.lastName}`, f === "points" ? "امتیاز فردی" : "توکن", t[f], 0, "مدیر اصلی", "صفر کردن"); t[f] = 0; saveDb(); toast("صفر شد"); render(); }
+    } else if (act === "admin-ban") {
+      const t = db.users.find((u) => u.id === Number(btn.dataset.uid));
+      if (t) { t.isBanned = !t.isBanned; logAudit("user", `${t.firstName} ${t.lastName}`, "وضعیت حساب", !t.isBanned ? "مسدود" : "فعال", t.isBanned ? "مسدود" : "فعال", "مدیر اصلی", "تغییر وضعیت"); saveDb(); render(); }
+    } else if (act === "admin-badge") {
+      const t = db.users.find((u) => u.id === Number(btn.dataset.uid)); const bid = Number(btn.dataset.bid);
+      if (t) { t.badgeIds = t.badgeIds || []; if (t.badgeIds.includes(bid)) t.badgeIds = t.badgeIds.filter((x) => x !== bid); else t.badgeIds.push(bid); saveDb(); render(); }
+    } else if (act === "adm-grp-av") { state.grpNewAvatar = btn.dataset.val; render(); }
+    else if (act === "adm-create-group") {
+      if (!state.grpNewName.trim()) return toast("نام گروه لازم است");
+      db.groups.push({ id: ++db.nextId, name: state.grpNewName.trim(), avatar: state.grpNewAvatar, coachId: Number(state.grpNewCoachId || 2), memberIds: [], points: 0 });
+      state.grpNewName = ""; saveDb(); toast("گروه ایجاد شد"); render();
+    } else if (act === "adm-apply-grp-pts") {
+      const gid = Number(btn.dataset.gid); const g = db.groups.find((x) => x.id === gid);
+      const dp = Number(state.grpPtsInput[gid] || 0);
+      if (!g || !dp) return toast("مقدار تغییر امتیاز گروهی را وارد کنید");
+      const oldP = Number(g.points || 0); const newP = Math.max(0, oldP + dp);
+      g.points = newP;
+      logAudit("group", g.name, "امتیاز گروهی", oldP, newP, "مدیر اصلی", state.grpReasonInput[gid] || "تنظیم مدیر");
+      state.grpPtsInput[gid] = ""; state.grpReasonInput[gid] = ""; saveDb(); toast("امتیاز گروهی ثبت شد"); render();
+    } else if (act === "adm-zero-grp-pts") {
+      const g = db.groups.find((x) => x.id === Number(btn.dataset.gid));
+      if (g) { logAudit("group", g.name, "امتیاز گروهی", g.points || 0, 0, "مدیر اصلی", "صفر کردن"); g.points = 0; saveDb(); render(); }
+    } else if (act === "adm-save-bank") {
+      db.settings.bank_card_number = document.getElementById("fin-card")?.value.trim() || "";
+      db.settings.bank_card_holder = document.getElementById("fin-holder")?.value.trim() || "";
+      db.settings.bank_name = document.getElementById("fin-bank")?.value.trim() || "";
+      saveDb(); toast("اطلاعات بانکی ذخیره شد"); render();
+    } else if (act === "adm-toggle-online-pay") { db.settings.online_gateway_enabled = !db.settings.online_gateway_enabled; saveDb(); render(); }
+    else if (act === "adm-add-pay-item") {
+      if (!state.payNewTitle.trim() || !Number(state.payNewAmount)) return toast("عنوان و مبلغ معتبر وارد کنید");
+      db.paymentItems.push({ id: ++db.nextId, title: state.payNewTitle.trim(), amount: Number(state.payNewAmount), description: state.payNewDesc.trim(), active: true });
+      state.payNewTitle = ""; state.payNewAmount = ""; state.payNewDesc = ""; saveDb(); toast("عنوان پرداخت اضافه شد"); render();
+    } else if (act === "adm-del-pay-item") { db.paymentItems = db.paymentItems.filter((x) => x.id !== Number(btn.dataset.id)); saveDb(); render(); }
+    else if (act === "adm-pay-approve") {
+      const p = db.payments.find((x) => x.id === Number(btn.dataset.id));
+      if (p) { p.status = "approved"; logAudit("system", p.itemTitle, "پرداخت کارت‌به‌کارت", "در انتظار", "تأییدشده", "مدیر اصلی", `پیگیری ${p.trackingCode}`); saveDb(); toast("رسید تأیید شد"); render(); }
+    } else if (act === "adm-pay-reject") {
+      const id = Number(btn.dataset.id); const p = db.payments.find((x) => x.id === id);
+      if (p) { p.status = "rejected"; p.rejectReason = state.rejectReasonInput[id] || "عدم تطابق رسید"; saveDb(); toast("رسید رد شد"); render(); }
+    } else if (act === "adm-export-csv") { exportCsvPayments(); }
+    else if (act === "cms-clear-about-img") { db.settings.about_image = ""; saveDb(); render(); }
+    else if (act === "cms-clear-about-vid") { db.settings.about_video = ""; saveDb(); render(); }
+    else if (act === "cms-save-about") {
+      db.settings.about_text = document.getElementById("cms-about-text")?.value || "";
+      db.settings.about_staff = document.getElementById("cms-about-staff")?.value || "";
+      db.settings.about_contact = document.getElementById("cms-about-contact")?.value || "";
+      const imgUrl = document.getElementById("cms-about-img-url")?.value.trim();
+      const vidUrl = document.getElementById("cms-about-vid-url")?.value.trim();
+      if (imgUrl) db.settings.about_image = imgUrl;
+      if (vidUrl) db.settings.about_video = vidUrl;
+      saveDb(); toast("بخش «درباره ما» ذخیره شد"); render();
+    } else if (act === "admin-send-ann") {
+      if (!state.annTitle.trim() || !state.annBody.trim()) return toast("عنوان و متن لازم است");
+      db.announcements.unshift({ id: ++db.nextId, title: state.annTitle.trim(), body: state.annBody.trim(), createdAt: new Date().toISOString() });
+      state.annTitle = ""; state.annBody = ""; saveDb(); toast("اعلان منتشر شد"); render();
+    } else if (act === "adm-add-event") {
+      if (!state.evTitle.trim()) return toast("عنوان رویداد لازم است");
+      db.events.unshift({ id: ++db.nextId, title: state.evTitle.trim(), datetime: state.evDate.trim(), description: state.evDesc.trim() });
+      state.evTitle = ""; state.evDate = ""; state.evDesc = ""; saveDb(); toast("رویداد ثبت شد"); render();
+    } else if (act === "adm-add-mission") {
+      if (!state.missionForm.title.trim()) return toast("عنوان مأموریت لازم است");
+      db.missions.push({ id: ++db.nextId, title: state.missionForm.title.trim(), description: state.missionForm.description.trim(), rewardPoints: Number(state.missionForm.rewardPoints || 0), rewardTokens: Number(state.missionForm.rewardTokens || 0), missionType: state.missionForm.missionType, target: Math.max(1, Number(state.missionForm.target || 1)), badgeId: null, active: true });
+      state.missionForm = { title: "", description: "", rewardPoints: "", rewardTokens: "", missionType: "one_time", target: "1" }; saveDb(); toast("مأموریت ساخته شد"); render();
+    } else if (act === "adm-add-item") {
+      if (!state.itemForm.name.trim()) return toast("نام آیتم فروشگاه لازم است");
+      db.shopItems.push({
+        id: ++db.nextId,
+        name: state.itemForm.name.trim(),
+        category: state.itemForm.category || "accessory",
+        priceTokens: Math.max(0, Number(state.itemForm.price || 0)),
+        configKey: state.itemForm.configKey.trim() || ("custom_" + Date.now()),
+        icon: "sparkles"
+      });
+      state.itemForm = { name: "", category: "hair", price: "", configKey: "" };
+      saveDb(); toast("آیتم جدید به فروشگاه اضافه شد"); render();
+    } else if (act === "sv-add-q") { state.surveyQs.push({ q: "", options: "" }); render(); }
+    else if (act === "admin-create-sv") {
+      const qs = state.surveyQs.map((x) => ({ q: x.q.trim(), options: x.options.split(/[,،]/).map((o) => o.trim()).filter(Boolean) }));
+      if (!state.surveyTitle.trim() || qs.some((x) => !x.q || x.options.length < 2)) return toast("عنوان و گزینه‌ها را کامل کنید");
+      db.surveys.forEach((s) => { s.isActive = false; });
+      db.surveys.unshift({ id: ++db.nextId, title: state.surveyTitle.trim(), questions: qs, isActive: true, completedBy: [] });
+      state.surveyTitle = ""; state.surveyQs = [{ q: "", options: "" }]; saveDb(); toast("نظرسنجی منتشر شد"); render();
+    } else if (act === "admin-toggle-sv") {
+      const sv = db.surveys.find((s) => s.id === Number(btn.dataset.id)); if (sv) { sv.isActive = !sv.isActive; saveDb(); render(); }
+    } else if (act === "q-create") {
+      if (!state.qNewText.trim()) return toast("متن را وارد کنید");
+      const code = generateUniqueCode(5, "");
+      db.quantumCodes.unshift({ id: ++db.nextId, code, text: state.qNewText.trim(), mode: state.qNewMode, maxUses: Number(state.qNewMax || 1), uses: 0, active: true });
+      state.qCreatedCode = code; state.qNewText = ""; saveDb(); toast(`کد ۵ کاراکتری ${code} ساخته شد`); render();
+    } else if (act === "adm-del-quantum") { db.quantumCodes = db.quantumCodes.filter((x) => x.id !== Number(btn.dataset.id)); saveDb(); render(); }
+    else if (act === "adm-clear-logo") { db.settings.logo_image = ""; saveDb(); render(); }
+    else if (act === "adm-toggle-router-logo") { db.settings.router_logo_enabled = !db.settings.router_logo_enabled; saveDb(); render(); }
+    else if (act === "adm-toggle-msg") { db.settings.messaging_enabled = !db.settings.messaging_enabled; saveDb(); render(); }
+    else if (act === "adm-save-branding") {
+      const logoUrl = document.getElementById("adm-logo-url")?.value.trim() || "";
+      if (logoUrl) db.settings.logo_image = logoUrl;
+      db.settings.logo_text = document.getElementById("adm-logo")?.value.trim() || "هیئت اعتکاف";
+      db.settings.channel_link = document.getElementById("adm-channel")?.value.trim() || "";
+      db.settings.points_per_level = Math.max(10, Number(document.getElementById("adm-ppl")?.value || 100));
+      saveDb(); toast("تنظیمات هویت بصری ذخیره شد"); render();
+    } else if (act === "adm-toggle-splash") { db.settings.splash_enabled = !db.settings.splash_enabled; saveDb(); render(); }
+    else if (act === "adm-save-splash") {
+      db.settings.splash_animation = document.getElementById("adm-sp-anim")?.value || "zoom";
+      db.settings.splash_duration = Number(document.getElementById("adm-sp-dur")?.value || 1800);
+      db.settings.splash_subtitle = document.getElementById("adm-sp-sub")?.value.trim() || "";
+      saveDb(); toast("تنظیمات لوگو موشن ذخیره شد"); render();
+    } else if (act === "adm-preview-splash") { playSplash(true); }
+    else if (act === "adm-download-backup") { downloadBackup(); }
+    else if (act === "adm-reset-period") {
+      state.confirmModal = {
+        title: "شروع دوره جدید اعتکاف",
+        body: "امتیازهای فردی و گروهی و مأموریت‌ها صفر می‌شوند اما کاربران و سوابق مالی حفظ می‌گردند. ادامه می‌دهید؟",
+        onYes: () => {
+          db.users.forEach((u) => { if (u.role === "student") u.points = 0; });
+          db.groups.forEach((g) => { g.points = 0; });
+          db.missionProgress = {};
+          logAudit("system", "دوره جدید", "بازنشانی دوره", "-", "انجام شد", "مدیر اصلی", "شروع دوره جدید");
+          saveDb(); state.confirmModal = null; toast("دوره جدید با حفظ سوابق مالی آغاز شد"); render();
+        }
+      }; render();
+    } else if (act === "ask-reset-db") {
+      state.confirmModal = {
+        title: "بازنشانی کامل کارخانه‌ای",
+        body: "تمام اطلاعات شامل کاربران، گروه‌ها، کدها و مالی پاک می‌شود. مطمئنید؟",
+        onYes: () => { db = createCleanDb(); saveDb(); state.userId = null; saveSessionUid(null); state.confirmModal = null; toast("سیستم بازنشانی شد"); render(); }
+      }; render();
+    } else if (act === "confirm-yes") { if (state.confirmModal?.onYes) state.confirmModal.onYes(); }
+    else if (act === "confirm-no") { state.confirmModal = null; render(); }
+
+    // ── COACH ACTIONS ──
+    else if (act === "coach-tab") { state.coachTab = btn.dataset.tab; render(); }
+    else if (act === "coach-avatar") { state.coachGroupAvatar = btn.dataset.val; render(); }
+    else if (act === "coach-create-group" && user) {
+      if (!state.coachGroupName.trim()) return toast("نام گروه را وارد کنید");
+      db.groups.push({ id: ++db.nextId, name: state.coachGroupName.trim(), avatar: state.coachGroupAvatar, coachId: user.id, memberIds: [], points: 0 });
+      state.coachGroupName = ""; saveDb(); toast("گروه ایجاد شد"); render();
+    } else if (act === "coach-add-member" && user) {
+      const gid = Number(btn.dataset.gid); const g = db.groups.find((x) => x.id === gid && x.coachId === user.id);
+      const code = (state.coachMemberCodes[gid] || "").trim().toUpperCase();
+      const st = db.users.find((u) => u.role === "student" && (u.personalCode || "").toUpperCase() === code);
+      if (!st) return toast("دانش‌آموزی با این کد پیدا نشد");
+      if (getUserGroup(st.id)) return toast("این دانش‌آموز در حال حاضر عضو گروه دیگری است");
+      if (g) { g.memberIds.push(st.id); state.coachMemberCodes[gid] = ""; saveDb(); toast(`${st.firstName} به گروه اضافه شد`); render(); }
+    } else if (act === "coach-rem-member" && user) {
+      const g = db.groups.find((x) => x.id === Number(btn.dataset.gid) && x.coachId === user.id);
+      if (g) { g.memberIds = g.memberIds.filter((id) => id !== Number(btn.dataset.mid)); saveDb(); render(); }
+    } else if (act === "coach-give-rewards" && user) {
+      const mid = Number(btn.dataset.mid);
+      const myGrp = db.groups.find((g) => g.coachId === user.id && g.memberIds.includes(mid));
+      if (!myGrp) return toast("فقط اعضای گروه خودتان قابل امتیازدهی هستند");
+      const target = db.users.find((u) => u.id === mid);
+      const dp = Number(state.coachPtsInputs[mid] || 0);
+      const dt = Number(state.coachTokInputs[mid] || 0);
+      if (!dp && !dt) return toast("مقدار امتیاز یا توکن را وارد کنید");
+      if (dp) { logAudit("user", `${target.firstName} ${target.lastName}`, "امتیاز فردی", target.points, Math.max(0, target.points + dp), `مربی (${user.firstName})`, "اعطای مربی"); target.points = Math.max(0, target.points + dp); }
+      if (dt) { logAudit("user", `${target.firstName} ${target.lastName}`, "توکن", target.tokens, Math.max(0, target.tokens + dt), `مربی (${user.firstName})`, "اعطای مربی"); target.tokens = Math.max(0, target.tokens + dt); }
+      state.coachPtsInputs[mid] = ""; state.coachTokInputs[mid] = ""; saveDb(); toast("ثبت شد"); render();
+    } else if (act === "coach-apply-gpts" && user) {
+      const gid = Number(btn.dataset.gid);
+      const g = db.groups.find((x) => x.id === gid && x.coachId === user.id);
+      const dp = Number(state.coachGroupPtsDelta[gid] || 0);
+      if (!g || !dp) return toast("مقدار امتیاز گروهی را وارد کنید");
+      const oldP = Number(g.points || 0); g.points = Math.max(0, oldP + dp);
+      logAudit("group", g.name, "امتیاز گروهی", oldP, g.points, `مربی (${user.firstName})`, "تغییر امتیاز گروهی");
+      state.coachGroupPtsDelta[gid] = ""; saveDb(); toast("امتیاز گروهی به‌روزرسانی شد"); render();
+    } else if (act === "send-group-msg" && user) {
+      const gid = Number(btn.dataset.gid);
+      if (!state.chatInput.trim()) return;
+      db.messages.push({ id: ++db.nextId, type: "group", groupId: gid, fromId: user.id, text: state.chatInput.trim(), createdAt: new Date().toISOString() });
+      state.chatInput = ""; saveDb(); render();
+    }
+
+    // ── STUDENT ACTIONS ──
+    else if (act === "salawat-add") { addSalawat(Number(btn.dataset.n || 1)); }
+    else if (act === "salawat-reset") { state.sessionSalawat = 0; render(); }
+    else if (act === "worship-tab") { state.worshipTab = btn.dataset.tab; state.worshipOpenIdx = null; render(); }
+    else if (act === "worship-toggle") { const i = Number(btn.dataset.idx); state.worshipOpenIdx = state.worshipOpenIdx === i ? null : i; render(); }
+    else if (act === "start-quiz") { startQuizGame(); }
+    else if (act === "game-menu") { clearQuizTimer(); state.gameMode = "menu"; render(); }
+    else if (act === "quiz-answer") { handleQuizAnswer(Number(btn.dataset.idx)); }
+    else if (act === "open-spy") { state.gameMode = "spy"; state.spyPhase = "setup"; render(); }
+    else if (act === "spy-add-player") { state.spyNames.push(""); render(); }
+    else if (act === "spy-rem-player") { state.spyNames.splice(Number(btn.dataset.idx), 1); render(); }
+    else if (act === "spy-start-local") {
+      const clean = state.spyNames.map((n) => n.trim()).filter(Boolean);
+      if (clean.length < 3) return toast("نام حداقل ۳ بازیکن را بنویسید");
+      const pair = SPY_WORD_PAIRS[Math.floor(Math.random() * SPY_WORD_PAIRS.length)];
+      const spyIdx = Math.floor(Math.random() * clean.length);
+      state.spyRoles = clean.map((name, i) => ({ name, isSpy: i === spyIdx, word: i === spyIdx ? pair[1] : pair[0] }));
+      state.spyPhase = "reveal"; state.spyRevealIdx = 0; state.spyCardShown = false; render();
+    } else if (act === "spy-show-card") { state.spyCardShown = true; render(); }
+    else if (act === "spy-next-player") {
+      if (state.spyRevealIdx + 1 < state.spyRoles.length) { state.spyRevealIdx += 1; state.spyCardShown = false; } else state.spyPhase = "discuss";
+      render();
+    } else if (act === "spy-vote-local") {
+      const idx = Number(btn.dataset.idx);
+      state.spyVotedIdx = idx; state.spyCaught = !!(state.spyRoles[idx]?.isSpy); state.spyPhase = "result";
+      if (user) { const pts = state.spyCaught ? 20 : 10; user.points += pts; saveDb(); toast(`+${pts} امتیاز`); }
+      render();
+    } else if (act === "do-mission" && user) { advanceMission(user, Number(btn.dataset.id), 1); render(); }
+    else if (act === "lb-tab") { state.lbTab = btn.dataset.tab; render(); }
+    else if (act === "view-profile") { navigate("profile_other", Number(btn.dataset.id)); }
+    else if (act === "shop-cat") { state.shopCat = btn.dataset.cat; render(); }
+    else if (act === "shop-buy" && user) {
+      const it = db.shopItems.find((i) => i.id === Number(btn.dataset.id));
+      if (!it || user.tokens < it.price) return toast("توکن کافی ندارید");
+      user.tokens -= it.price; user.ownedItems = user.ownedItems || []; user.ownedItems.push(it.id);
+      saveDb(); toast(`«${it.name}» خریداری شد`); render();
+    } else if (act === "shop-equip" && user) {
+      const it = db.shopItems.find((i) => i.id === Number(btn.dataset.id));
+      const m = { hair: "hairColor", outfit: "outfit", frame: "frame", banner: "banner", badge: "badge" };
+      if (it && m[it.category]) { user.avatarConfig[m[it.category]] = it.configKey; saveDb(); toast("تجهیز شد"); render(); }
+    } else if (act === "toggle-profile-edit") { state.profileEditing = !state.profileEditing; render(); }
+    else if (act === "profile-equip" && user) { user.avatarConfig[btn.dataset.field] = btn.dataset.val; saveDb(); render(); }
+    else if (act === "q-decode") {
+      const f = db.quantumCodes.find((c) => c.active && c.code.toUpperCase() === state.qDecodeIn.trim().toUpperCase());
+      if (!f) { state.qDecodedText = ""; toast("کد معتبر نیست یا منقضی شده"); render(); return; }
+      if (f.mode === "one_time" && f.uses >= 1) { toast("این کد یک‌بارمصرف قبلاً استفاده شده است"); return; }
+      if (f.mode === "limited" && f.uses >= f.maxUses) { toast("ظرفیت استفاده این کد تمام شده است"); return; }
+      f.uses = (f.uses || 0) + 1; state.qDecodedText = f.text; saveDb(); render();
+    } else if (act === "open-pay-modal") {
+      state.payModalItemId = Number(btn.dataset.id);
+      state.payMethod = db.settings.online_gateway_enabled ? "online" : "card";
+      state.payTracking = ""; state.payReceiptImg = ""; render();
+    } else if (act === "close-pay-modal") { state.payModalItemId = null; render(); }
+    else if (act === "set-pay-method") { state.payMethod = btn.dataset.m; render(); }
+    else if (act === "submit-online-pay" && user) {
+      const it = db.paymentItems.find((x) => x.id === Number(btn.dataset.id));
+      if (!it) return;
+      const trk = "ONL-" + genCode(6, "");
+      db.payments.unshift({ id: ++db.nextId, itemId: it.id, itemTitle: it.title, userId: user.id, method: "online", amount: it.amount, trackingCode: trk, receiptImage: "", status: "approved", rejectReason: "", createdAt: new Date().toISOString() });
+      state.payModalItemId = null; saveDb(); toast(`پرداخت آنلاین ثبت شد — کد پیگیری: ${trk}`); render();
+    } else if (act === "submit-card-pay" && user) {
+      const it = db.paymentItems.find((x) => x.id === Number(btn.dataset.id));
+      if (!it) return;
+      if (!state.payTracking.trim()) return toast("شماره پیگیری یا ۴ رقم آخر کارت را وارد کنید");
+      db.payments.unshift({ id: ++db.nextId, itemId: it.id, itemTitle: it.title, userId: user.id, method: "card", amount: it.amount, trackingCode: state.payTracking.trim(), receiptImage: state.payReceiptImg, status: "pending", rejectReason: "", createdAt: new Date().toISOString() });
+      state.payModalItemId = null; saveDb(); toast("رسید کارت‌به‌کارت برای بررسی مدیر ارسال شد"); render();
+    } else if (act === "sw-toggle") {
+      if (state.swRunning) { clearInterval(swTimerId); state.swRunning = false; render(); }
+      else {
+        state.swRunning = true;
+        const start = Date.now() - state.swMs;
+        swTimerId = setInterval(() => {
+          state.swMs = Date.now() - start;
+          const el = document.getElementById("sw-display");
+          if (el) {
+            const s = Math.floor(state.swMs / 1000);
+            const p = (n) => String(n).padStart(2, "0");
+            el.textContent = `${p(Math.floor(s/60))}:${p(s%60)}.${p(Math.floor((state.swMs%1000)/10))}`;
+          }
+        }, 50);
+        render();
+      }
+    } else if (act === "sw-reset") { clearInterval(swTimerId); state.swRunning = false; state.swMs = 0; render(); }
+    else if (act === "do-search") { state.searchSubmitted = true; render(); }
+    else if (act === "save-profile" && user) {
+      const fn = document.getElementById("set-first")?.value.trim();
+      const ln = document.getElementById("set-last")?.value.trim();
+      if (fn) user.firstName = fn;
+      if (ln) user.lastName = ln;
+      user.grade = document.getElementById("set-grade")?.value || user.grade;
+      user.school = document.getElementById("set-school")?.value.trim() || "";
+      saveDb(); toast("ذخیره شد"); render();
+    } else if (act === "sv-pick") { state.surveyAnswers[Number(btn.dataset.qi)] = btn.dataset.val; render(); }
+    else if (act === "sv-submit" && user) {
+      if (state.surveyAnswers.some((a) => !a)) return toast("به همه سوال‌ها پاسخ دهید");
+      const sv = db.surveys.find((s) => s.id === Number(btn.dataset.id));
+      if (sv) { sv.completedBy = sv.completedBy || []; sv.completedBy.push(user.id); saveDb(); toast("ثبت شد"); render(); }
+    }
+  });
+
+  if (db.settings.splash_enabled) playSplash(false);
+  else { state.splashDone = true; render(); }
+})();
+</script>
+</body>
+</html>
